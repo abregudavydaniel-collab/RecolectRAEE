@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Ciudadano | RecolectRAEE</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Volver al inicio público">
+        <img src="../assets/images/logo.png" alt="Logotipo de RecolectRAEE">
+        <span>
+          RecolectRAEE
+          <small>Portal Ciudadano</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+        ☰ Menú
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Navegación del portal ciudadano">
+        <ul>
+          <li><a href="../index.html">← Inicio público</a></li>
+          <li><a href="ciudadano.html" class="active">Ciudadano</a></li>
+          <li><a href="gestor.html">Gestor de Sede</a></li>
+          <li><a href="operador.html">Operador MINAM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container portal-layout">
+    <aside class="portal-sidebar" aria-label="Módulos del ciudadano">
+      <h2>Módulos Ciudadano</h2>
+      <ul class="sidebar-nav">
+        <li><a href="#resumen" class="active">Resumen e Impacto</a></li>
+        <li><a href="#registrar-entrega">Registrar Entrega (HU_06–07)</a></li>
+        <li><a href="#recompensas">Canje de Ecopuntos (HU_08–09)</a></li>
+        <li><a href="#historial">Historial y Trazabilidad (HU_10–11)</a></li>
+        <li><a href="#calculadora">Calculadora CO₂ (HU_12)</a></li>
+      </ul>
+    </aside>
+
+    <div class="portal-content">
+      <!-- KPIs -->
+      <section id="resumen" class="grid-3" aria-label="Indicadores del ciudadano">
+        <div class="kpi-card">
+          <span>Saldo disponible (HU_08)</span>
+          <strong id="saldoEcopuntos">380 pts</strong>
+        </div>
+        <div class="kpi-card">
+          <span>RAEE reciclado acumulado</span>
+          <strong id="impactoKg">2.4 kg</strong>
+        </div>
+        <div class="kpi-card">
+          <span>Emisiones evitadas (HU_12)</span>
+          <strong id="impactoCo2">4.3 kg CO₂</strong>
+        </div>
+      </section>
+
+      <!-- Registro de entrega y validación QR (HU_06, HU_07) -->
+      <section id="registrar-entrega" class="card">
+        <span class="badge badge-green">HU_06 y HU_07 · Validación en Punto Limpio</span>
+        <h1 style="font-size: 1.45rem; margin: 10px 0 6px;">Registrar entrega de RAEE</h1>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;">
+          Escanea o ingresa el código del contenedor (ej. <strong>UPC1</strong>, <strong>UNIV2</strong> o <strong>PLIB3</strong>) para validar tu entrega y sumar Ecopuntos.
+        </p>
+
+        <div class="grid-2" style="align-items: center;">
+          <form id="formEntregaRaee" novalidate>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="codigoContenedor">Código QR del contenedor *</label>
+                <input type="text" id="codigoContenedor" required placeholder="Ej. UPC1">
+              </div>
+              <div class="form-group">
+                <label for="tipoRaee">Tipo de residuo *</label>
+                <select id="tipoRaee">
+                  <option value="celular">Celular / Tablet (+120 pts)</option>
+                  <option value="cable">Cables / Cargadores (+45 pts)</option>
+                  <option value="laptop">Laptop / Equipo cómputo (+250 pts)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cantidadRaee">Cantidad *</label>
+                <input type="number" id="cantidadRaee" min="1" max="10" value="1" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 16px;">Validar entrega y sumar puntos</button>
+            <div id="feedbackEntrega" class="feedback-box" role="status" aria-live="polite"></div>
+          </form>
+
+          <figure style="text-align: center; background: var(--bg-soft); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <img src="../assets/images/qr-contenedor.png" alt="Código QR de ejemplo del contenedor UPC1" style="width: 150px; height: 150px; margin: 0 auto 10px; border-radius: 8px;">
+            <figcaption style="font-size: 0.84rem; color: var(--text-muted);">
+              QR referencial del contenedor <strong>UPC1</strong> (UPC San Miguel).
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Catálogo y Canje de Recompensas (HU_08, HU_09) -->
+      <section id="recompensas" class="card">
+        <span class="badge badge-green">HU_08 y HU_09 · Beneficios</span>
+        <h2 style="font-size: 1.35rem; margin: 10px 0 14px;">Canjea tus Ecopuntos</h2>
+
+        <div class="grid-2">
+          <article class="card media-card">
+            <img src="../assets/images/cupon-1.jpg" alt="Audífonos y accesorios tecnológicos disponibles para canje">
+            <div class="media-card-body">
+              <span class="badge badge-green">250 pts</span>
+              <h3>15% dcto. en accesorios tech</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem;">Aplica en audífonos, teclados y periféricos en tiendas aliadas.</p>
+              <button type="button" class="btn btn-primary btn-sm btn-canjear" data-costo="250" data-premio="15% dcto. accesorios tech">Canjear ahora</button>
+            </div>
+          </article>
+
+          <article class="card media-card">
+            <img src="../assets/images/cupon-2.jpg" alt="Bolsa ecológica reutilizable disponible para canje">
+            <div class="media-card-body">
+              <span class="badge badge-green">150 pts</span>
+              <h3>Tote bag ecológica</h3>
+              <p style="color: var(--text-muted); font-size: 0.88rem;">Recoge tu bolsa de tela reutilizable en cualquier sede aliada.</p>
+              <button type="button" class="btn btn-primary btn-sm btn-canjear" data-costo="150" data-premio="Tote bag ecológica">Canjear ahora</button>
+            </div>
+          </article>
+        </div>
+        <div id="feedbackCanje" class="feedback-box" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- Historial (HU_10) y Trazabilidad (HU_11) -->
+      <section id="historial" class="grid-2">
+        <div class="card">
+          <span class="badge badge-blue">HU_10 · Movimientos</span>
+          <h2 style="font-size: 1.25rem; margin: 10px 0 14px;">Historial de Ecopuntos</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Concepto</th>
+                  <th>Puntos</th>
+                </tr>
+              </thead>
+              <tbody id="tablaHistorial">
+                <tr>
+                  <td>18 Nov 2026</td>
+                  <td>Entrega 2x celular (UPC1)</td>
+                  <td><span class="badge badge-green">+240 pts</span></td>
+                </tr>
+                <tr>
+                  <td>10 Nov 2026</td>
+                  <td>Entrega 3x cable (UNIV2)</td>
+                  <td><span class="badge badge-green">+140 pts</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-green">HU_11 · Trazabilidad</span>
+          <h2 style="font-size: 1.25rem; margin: 10px 0 14px;">Seguimiento de tu último lote</h2>
+          <ol class="timeline">
+            <li>
+              <strong>1. Entrega validada en contenedor UPC1</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">18 Nov 2026 · 14:20 — Registrado en sede.</p>
+            </li>
+            <li>
+              <strong>2. Consolidado en almacén temporal</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">19 Nov 2026 · 17:00 — Lote LOT-026 cerrado.</p>
+            </li>
+            <li>
+              <strong>3. En planta de Operador MINAM</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">20 Nov 2026 · 10:15 — Clasificación y valorización formal.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Calculadora de Impacto (HU_12) -->
+      <section id="calculadora" class="card">
+        <span class="badge badge-green">HU_12 · Impacto Ambiental</span>
+        <h2 style="font-size: 1.3rem; margin: 10px 0 12px;">Calculadora de impacto CO₂</h2>
+        <div class="form-grid" style="align-items: end;">
+          <div class="form-group">
+            <label for="calcTipo">Tipo de dispositivo</label>
+            <select id="calcTipo">
+              <option value="celular">Celular / Smartphone</option>
+              <option value="cable">Cables y cargadores</option>
+              <option value="laptop">Laptop</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="calcCantidad">Cantidad</label>
+            <input type="number" id="calcCantidad" min="1" max="50" value="2">
+          </div>
+        </div>
+        <button type="button" id="btnCalcularImpacto" class="btn btn-outline" style="margin-top: 14px;">Calcular impacto ambiental</button>
+        <div id="resultadoImpacto" class="feedback-box" role="status" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span>© 2026 RecolectRAEE · Portal Ciudadano</span>
+      <a href="../index.html">Volver al Área Pública</a>
+    </div>
+  </footer>
+
+  <script src="../js/index.js"></script>
+</body>
+</html>

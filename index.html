@@ -1,113 +1,446 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RecolectRAEE | Plataforma</title>
-    <link rel="stylesheet" href="css/index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecolectRAEE | Gestión y Reciclaje Formal de RAEE</title>
+  <link rel="icon" type="image/png" href="./assets/images/logo.png">
+  <link rel="stylesheet" href="./css/index.css">
 </head>
 <body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
-    <!-- NAVEGACIÓN PRINCIPAL -->
-    <header class="navbar">
-        <div class="logo-container">
-            <div class="logo-icon">🍃</div>
-            <h1>RAEE / Plataforma</h1>
+  <!-- Cabecera y Navegación -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="RecolectRAEE, volver al inicio">
+        <img src="./assets/images/logo.png" alt="Logotipo de RecolectRAEE">
+        <span>
+          RecolectRAEE
+          <small>Trazabilidad y Acopio Formal</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+        ☰ Menú
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio" class="active">Inicio</a></li>
+          <li><a href="#puntos-limpios">Puntos Limpios</a></li>
+          <li><a href="#guia-raee">Guía RAEE</a></li>
+          <li><a href="#reciclatones">Reciclatones</a></li>
+          <li><a href="#postular-sede">Postular Sede</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li>
+            <details class="nav-dropdown">
+              <summary>Acceder por rol ▾</summary>
+              <ul>
+                <li><a href="./pages/ciudadano.html">👤 Portal Ciudadano</a></li>
+                <li><a href="./pages/gestor.html">🏢 Portal Gestor de Sede</a></li>
+                <li><a href="./pages/operador.html">🚛 Portal Operador MINAM</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge badge-green">ODS 12 · Producción y consumo responsables</span>
+          <h1>Recicla tus residuos electrónicos con trazabilidad real.</h1>
+          <p class="lead">
+            Encuentra Puntos Limpios cercanos en Lima, entrega tus celulares, cables o cargadores en desuso,
+            acumula Ecopuntos y sigue el recorrido formal hasta su valorización con operadores autorizados por el MINAM.
+          </p>
+          <div class="hero-actions">
+            <a href="#puntos-limpios" class="btn btn-primary">Buscar un Punto Limpio</a>
+            <a href="#guia-raee" class="btn btn-outline">Consultar Guía Visual RAEE</a>
+          </div>
+          <p class="prototype-note">
+            <strong>Alcance del prototipo académico:</strong> Interfaz funcional con datos simulados en JavaScript.
+            No almacena datos personales en servidores externos.
+          </p>
         </div>
-        <nav class="nav-links">
-            <a href="#">0.0 Inicio</a>
-            <a href="#">1.0 Puntos Limpios</a>
-            <a href="#">2.0 Guía RAEE</a>
-            <a href="#">3.0 Reciclatones</a>
-            <a href="#">4.0 Marcas y beneficios</a>
-            <a href="#">5.0 Postular sede</a>
-            <a href="#">6.0 Acceder</a>
-        </nav>
-    </header>
 
-    <main class="container">
-        
-        <section class="hero-box">
-            <h2>¿Dónde entregar tus residuos eléctricos y electrónicos?</h2>
-            <p>Consulta los Puntos Limpios, identifica qué equipos se reciben y revisa las próximas campañas de recolección.</p>
-            <div class="hero-actions">
-                <a href="#" class="btn-primary">🔍 Buscar un Punto Limpio</a>
-                <a href="#" class="btn-outline">📖 Consultar Guía Visual RAEE</a>
-                <a href="#" class="btn-outline">👤 Ingresar a mi cuenta</a>
+        <figure class="hero-media">
+          <img src="./assets/images/hero-raee.jpg" alt="Teléfonos celulares y dispositivos electrónicos en desuso clasificados para reciclaje RAEE">
+          <figcaption>Residuos de aparatos eléctricos y electrónicos listos para acopio formal.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Acceso por rol (HU_16, HU_26, HU_36) -->
+    <section class="section section-alt" aria-labelledby="titulo-roles">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Ecosistema RecolectRAEE · HU_16, HU_26 y HU_36</span>
+          <h2 id="titulo-roles">Elige tu perfil para ingresar a la plataforma</h2>
+          <p>Cada segmento cuenta con su propio entorno interactivo adaptado a sus tareas diarias.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card role-card">
+            <h3>👤 Para ciudadanos</h3>
+            <p>Entrega RAEE validando el QR del contenedor, consulta tus Ecopuntos, canjea recompensas y revisa la trazabilidad de tus residuos.</p>
+            <div class="btn-group">
+              <a href="./pages/ciudadano.html" class="btn btn-primary">Acceso Ciudadano →</a>
+              <a href="#beneficios" class="btn btn-outline">Marcas y beneficios</a>
             </div>
-        </section>
+          </article>
 
-        <!-- SECCIÓN DE ROLES -->
-        <section class="roles-section">
-            <div class="role-card">
-                <div class="card-header">
-                    <span class="icon-green">👤</span>
-                    <h3>Para ciudadanos</h3>
-                </div>
-                <p>Entrega RAEE, consulta tus ecopuntos y sigue la trazabilidad de tus residuos.</p>
-                <div class="card-actions">
-                    <a href="#" class="btn-outline">➔ Acceso Ciudadano &rarr; 6.0</a>
-                    <a href="#" class="btn-outline">🏅 Marcas y beneficios &rarr; 4.0</a>
-                </div>
+          <article class="card role-card">
+            <h3>🏢 Para sedes y operadores</h3>
+            <p>Monitorea el llenado de contenedores, gestiona almacenes temporales, consolida rutas y emite manifiestos RAEE formales.</p>
+            <div class="btn-group">
+              <a href="./pages/gestor.html" class="btn btn-primary">Portal Gestor de Sede →</a>
+              <a href="./pages/operador.html" class="btn btn-secondary">Portal Operador MINAM →</a>
+              <a href="#postular-sede" class="btn btn-outline">Postular sede</a>
             </div>
-            <div class="role-card">
-                <div class="card-header">
-                    <span class="icon-green">🏢</span>
-                    <h3>Para sedes y operadores</h3>
-                </div>
-                <p>Gestiona contenedores, consolida cargas y coordina el retiro y la valorización.</p>
-                <div class="card-actions">
-                    <a href="#" class="btn-outline">🛡️ Acceso por rol &rarr; 6.0</a>
-                    <a href="#" class="btn-outline">⊕ Postular sede &rarr; 5.0</a>
-                </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mapa y Buscador de Puntos Limpios (HU_01, HU_02, HU_03) -->
+    <section id="puntos-limpios" class="section" aria-labelledby="titulo-mapa">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Mapa interactivo · HU_01, HU_02 y HU_03</span>
+          <h2 id="titulo-mapa">Encuentra un Punto Limpio cercano</h2>
+          <p>Filtra por distrito, tipo de residuo o estado del contenedor y selecciona un pin en el mapa para ver su ficha detallada.</p>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="form-group">
+              <label for="buscarPunto">Buscar sede o distrito (HU_01)</label>
+              <input type="text" id="buscarPunto" placeholder="Ej. San Miguel, Pueblo Libre, UPC...">
             </div>
-        </section>
+            <div class="form-group">
+              <label for="filtroCategoria">Categoría RAEE (HU_02)</label>
+              <select id="filtroCategoria">
+                <option value="todos">Todas las categorías</option>
+                <option value="celulares">Celulares y tablets</option>
+                <option value="cables">Cables y cargadores</option>
+                <option value="computo">Equipos de cómputo</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filtroEstado">Estado del contenedor</label>
+              <select id="filtroEstado">
+                <option value="todos">Todos los estados</option>
+                <option value="disponible">Disponible (&lt; 80%)</option>
+                <option value="alerta">Casi lleno (≥ 80%)</option>
+              </select>
+            </div>
+            <button type="button" id="btnLimpiarFiltros" class="btn btn-secondary">Restablecer</button>
+          </div>
 
-        <!-- SECCIÓN DE RECICLATONES -->
-        <section class="reciclatones-section">
-            <h3>Próximos Reciclatones · ejemplos</h3>
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Campaña</th>
-                        <th>Fecha y horario</th>
-                        <th>Lugar</th>
-                        <th>Acceso</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Reciclatón distrital</td>
-                        <td>17 oct. 2026 · 09:00-14:00</td>
-                        <td>Plaza municipal - Lima</td>
-                        <td><a href="#" class="link-green">Ver calendario &rarr; 3.0</a></td>
-                    </tr>
-                    <tr>
-                        <td>Jornada universitaria</td>
-                        <td>24 oct. 2026 · 10:00-16:00</td>
-                        <td>Campus de sede aliada</td>
-                        <td><a href="#" class="link-green">Ver calendario &rarr; 3.0</a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+          <div class="map-layout">
+            <div class="map-canvas" aria-label="Mapa de puntos limpios en Lima">
+              <img src="./assets/images/mapa-puntos.png" alt="Mapa urbano de San Miguel y Pueblo Libre en Lima con ubicación de puntos limpios">
+              <!-- Pines interactivos posicionados sobre el mapa -->
+              <button type="button" class="map-pin selected" data-punto="upc" style="top: 56%; left: 38%;">
+                📍 UPC San Miguel
+              </button>
+              <button type="button" class="map-pin" data-punto="pucp" style="top: 44%; left: 54%;">
+                📍 Av. Universitaria
+              </button>
+              <button type="button" class="map-pin pin-warn" data-punto="pueblolibre" style="top: 63%; left: 74%;">
+                📍 Centro Pueblo Libre
+              </button>
+            </div>
 
-        <!-- NOTA FUNCIONAL -->
-        <div class="info-box">
-            <span class="icon-green">ℹ️</span>
-            <p>Nota funcional: Acceso público sin autenticación a mapa, guía, calendario, marcas y postulación. Las tareas de gestión están agrupadas por rol en 6.0.</p>
+            <!-- Ficha de detalle del punto (HU_03) -->
+            <aside class="card point-detail" id="fichaPunto" aria-live="polite">
+              <span class="badge badge-green" id="puntoEstadoBadge">Disponible · 42% lleno</span>
+              <h3 id="puntoNombre">UPC Campus San Miguel</h3>
+              <p id="puntoDireccion" style="color: var(--text-muted); font-size: 0.9rem;">
+                Av. La Marina 2810, San Miguel
+              </p>
+              <ul class="detail-list">
+                <li><strong>Código contenedor:</strong> <span id="puntoCodigo">UPC1</span></li>
+                <li><strong>Horario:</strong> <span id="puntoHorario">Lun–Sáb 08:00 – 20:00</span></li>
+                <li><strong>Acepta:</strong> <span id="puntoAcepta">Celulares, cables, cargadores y periféricos</span></li>
+              </ul>
+              <a href="./pages/ciudadano.html" class="btn btn-primary btn-sm">Registrar entrega aquí →</a>
+            </aside>
+          </div>
         </div>
-    </main>
+      </div>
+    </section>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="footer-left">
-            RAEE | <a href="#">Términos y Políticas de Privacidad</a> | <a href="#">Contacto & Soporte Técnico</a> | <a href="#">Preguntas Frecuentes</a>
+    <!-- Guía Visual RAEE (HU_05) -->
+    <section id="guia-raee" class="section section-alt" aria-labelledby="titulo-guia">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Educación ambiental · HU_05</span>
+          <h2 id="titulo-guia">Guía Visual: ¿Qué puedes depositar?</h2>
+          <p>Revisa qué residuos aceptan nuestros Puntos Limpios y cómo prepararlos de forma segura antes de entregarlos.</p>
         </div>
-        <div class="footer-right">
-            <span class="text-green">Portal ciudadano · alta fidelidad</span>
+
+        <div class="tabs" role="tablist" aria-label="Categorías de la Guía RAEE">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-aceptados">
+            ✓ Qué SÍ aceptamos
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-no-aceptados">
+            ✕ Qué NO aceptamos
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-preparacion">
+            🛡️ Preparación segura
+          </button>
         </div>
-    </footer>
-<script src="index.js"></script>
+
+        <div id="tab-aceptados" class="tab-panel active">
+          <div class="grid-2">
+            <article class="card media-card">
+              <img src="./assets/images/guia-celulares.jpg" alt="Teléfono inteligente con batería baja listo para reciclaje">
+              <div class="media-card-body">
+                <span class="badge badge-green">Categoría 3 · Informática y telecomunicaciones</span>
+                <h3>Celulares, tablets y pequeños equipos</h3>
+                <ul>
+                  <li>Teléfonos móviles (operativos o dañados) y tablets.</li>
+                  <li>Teclados, mouse, routers, audífonos y controles.</li>
+                  <li><strong>Recompensa estimada:</strong> +120 Ecopuntos por unidad.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="card media-card">
+              <img src="./assets/images/guia-cables.jpg" alt="Cables y cargadores enrollados ordenadamente para su acopio">
+              <div class="media-card-body">
+                <span class="badge badge-green">Accesorios eléctricos</span>
+                <h3>Cables, cargadores y adaptadores</h3>
+                <ul>
+                  <li>Cargadores de celular o laptop y adaptadores de corriente.</li>
+                  <li>Cables USB, HDMI, extensiones y regletas en desuso.</li>
+                  <li><strong>Recompensa estimada:</strong> +45 Ecopuntos por entrega.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div id="tab-no-aceptados" class="tab-panel">
+          <div class="card">
+            <span class="badge badge-red">Residuos restringidos en contenedores públicos</span>
+            <h3 style="margin: 10px 0 8px;">No deposites estos elementos en el Punto Limpio</h3>
+            <ul style="padding-left: 20px; color: var(--text-muted); display: grid; gap: 6px;">
+              <li>Baterías hinchadas, perforadas o con fuga de líquido (riesgo térmico).</li>
+              <li>Focos fluorescentes o tubos rotos con mercurio expuesto.</li>
+              <li>Residuos orgánicos, botellas plásticas, cartón o basura domiciliaria común.</li>
+              <li>Electrodomésticos de gran volumen (refrigeradoras o lavadoras requieren recojo programado).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="tab-preparacion" class="tab-panel">
+          <div class="card">
+            <span class="badge badge-blue">Antes de ir al Punto Limpio</span>
+            <h3 style="margin: 10px 0 8px;">3 pasos rápidos de seguridad</h3>
+            <ol style="padding-left: 20px; color: var(--text-muted); display: grid; gap: 8px;">
+              <li><strong>Respalda y borra tus datos:</strong> Restablece de fábrica celulares o laptops y retira tarjetas SIM/SD.</li>
+              <li><strong>Enrolla los cables:</strong> Sujeta cargadores y cables para evitar enredos en el contenedor.</li>
+              <li><strong>Aísla contactos:</strong> Si llevas baterías sueltas en buen estado, cubre los bornes con cinta adhesiva.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reciclatones (HU_41) y Marcas/Beneficios (HU_42) -->
+    <section id="reciclatones" class="section" aria-labelledby="titulo-reciclatones">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Eventos y beneficios · HU_41 y HU_42</span>
+          <h2 id="titulo-reciclatones">Próximos Reciclatones y Marcas Aliadas</h2>
+          <p>Participa en campañas presenciales de acopio masivo y conoce los beneficios disponibles por tus Ecopuntos.</p>
+        </div>
+
+        <!-- Tabla HU_41 -->
+        <div class="table-wrap" style="margin-bottom: 32px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Evento / Campaña</th>
+                <th>Sede</th>
+                <th>Fecha</th>
+                <th>Bono</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Reciclatón Universitario RAEE</strong></td>
+                <td>UPC Campus San Miguel</td>
+                <td>28 Nov 2026 · 10:00</td>
+                <td><span class="badge badge-green">2x Ecopuntos</span></td>
+                <td><button type="button" class="btn btn-outline btn-sm btn-asistir" data-evento="Reciclatón Universitario">Confirmar asistencia</button></td>
+              </tr>
+              <tr>
+                <td><strong>Jornada Vecinal Pueblo Libre</strong></td>
+                <td>Parque Bolívar</td>
+                <td>05 Dic 2026 · 09:00</td>
+                <td><span class="badge badge-green">+100 pts extra</span></td>
+                <td><button type="button" class="btn btn-outline btn-sm btn-asistir" data-evento="Jornada Pueblo Libre">Confirmar asistencia</button></td>
+              </tr>
+              <tr>
+                <td><strong>Cierre Anual Acopio Tech</strong></td>
+                <td>Centro Comercial Plaza San Miguel</td>
+                <td>12 Dic 2026 · 11:00</td>
+                <td><span class="badge badge-blue">Diagnóstico gratis</span></td>
+                <td><button type="button" class="btn btn-outline btn-sm btn-asistir" data-evento="Cierre Anual Tech">Confirmar asistencia</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="feedbackEvento" class="feedback-box feedback-success" role="status" aria-live="polite" style="margin-bottom: 32px;"></div>
+
+        <!-- Beneficios HU_42 -->
+        <div id="beneficios" class="grid-2">
+          <article class="card media-card">
+            <img src="./assets/images/cupon-1.jpg" alt="Audífonos y accesorios tecnológicos en promoción para usuarios de RecolectRAEE">
+            <div class="media-card-body">
+              <span class="badge badge-green">250 Ecopuntos · Tecnología</span>
+              <h3>15% de descuento en accesorios tech</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Válido en tiendas aliadas de periféricos y accesorios reacondicionados.</p>
+              <a href="./pages/ciudadano.html#recompensas" class="btn btn-outline btn-sm" style="align-self: flex-start; margin-top: 6px;">Canjear en Portal Ciudadano →</a>
+            </div>
+          </article>
+
+          <article class="card media-card">
+            <img src="./assets/images/cupon-2.jpg" alt="Bolsa ecológica reutilizable de tela disponible como recompensa">
+            <div class="media-card-body">
+              <span class="badge badge-green">150 Ecopuntos · Eco-productos</span>
+              <h3>Tote bag ecológica o 2x1 en cafetería</h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Canjeable en puntos aliados del campus y comercios sostenibles.</p>
+              <a href="./pages/ciudadano.html#recompensas" class="btn btn-outline btn-sm" style="align-self: flex-start; margin-top: 6px;">Canjear en Portal Ciudadano →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Postulación Sede Aliada (HU_45) y Contacto (HU_43) -->
+    <section id="postular-sede" class="section section-alt" aria-labelledby="titulo-postular">
+      <div class="container grid-2">
+        <!-- Formulario HU_45 -->
+        <div class="card">
+          <span class="badge badge-green">HU_45 · Alianzas institucionales</span>
+          <h2 id="titulo-postular" style="margin: 10px 0 6px; font-size: 1.4rem;">Postular Sede Aliada</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+            Propón tu universidad, municipio o empresa para instalar un Punto Limpio oficial.
+          </p>
+
+          <form id="formPostularSede" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="sedeNombre">Nombre de la institución *</label>
+                <input type="text" id="sedeNombre" required placeholder="Ej. Instituto San Miguel">
+              </div>
+              <div class="form-group">
+                <label for="sedeRuc">RUC (11 dígitos) *</label>
+                <input type="text" id="sedeRuc" required maxlength="11" placeholder="20123456789">
+              </div>
+              <div class="form-group">
+                <label for="sedeResponsable">Responsable *</label>
+                <input type="text" id="sedeResponsable" required placeholder="Nombres y apellidos">
+              </div>
+              <div class="form-group">
+                <label for="sedeCorreo">Correo institucional *</label>
+                <input type="email" id="sedeCorreo" required placeholder="contacto@institucion.pe">
+              </div>
+              <div class="form-group full">
+                <label for="sedeDireccion">Dirección y distrito *</label>
+                <input type="text" id="sedeDireccion" required placeholder="Av. Principal 120, San Miguel">
+              </div>
+              <div class="form-group full">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="sedeConsentimiento" required>
+                  <span>Declaro la veracidad de los datos y acepto los términos para evaluación de sede.</span>
+                </label>
+              </div>
+            </div>
+            <div class="btn-group" style="margin-top: 16px;">
+              <button type="submit" class="btn btn-primary">Enviar postulación</button>
+              <button type="reset" class="btn btn-secondary">Limpiar</button>
+            </div>
+            <div id="feedbackPostular" class="feedback-box" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Formulario Contacto HU_43 -->
+        <div class="card" id="contacto">
+          <span class="badge badge-blue">HU_43 · Soporte y consultas</span>
+          <h2 style="margin: 10px 0 6px; font-size: 1.4rem;">Contacto y Soporte</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 18px;">
+            ¿Tienes dudas sobre un Punto Limpio, tus Ecopuntos o un retiro programado? Escríbenos.
+          </p>
+
+          <form id="formContacto" novalidate>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="contactoNombre">Tu nombre *</label>
+                <input type="text" id="contactoNombre" required placeholder="Ej. Ana Torres">
+              </div>
+              <div class="form-group full">
+                <label for="contactoCorreo">Correo electrónico *</label>
+                <input type="email" id="contactoCorreo" required placeholder="nombre@correo.com">
+              </div>
+              <div class="form-group full">
+                <label for="contactoMensaje">Mensaje *</label>
+                <textarea id="contactoMensaje" required placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top: 16px;">Enviar consulta</button>
+            <div id="feedbackContacto" class="feedback-box" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>RecolectRAEE</h3>
+          <p style="font-size: 0.9rem; max-width: 360px;">
+            Plataforma académica de gestión y trazabilidad de Residuos de Aparatos Eléctricos y Electrónicos (RAEE) en Lima, Perú.
+          </p>
+        </div>
+        <div>
+          <h3>Portales por Rol</h3>
+          <ul>
+            <li><a href="./pages/ciudadano.html">Portal Ciudadano (HU_06–12)</a></li>
+            <li><a href="./pages/gestor.html">Portal Gestor de Sede (HU_17–25)</a></li>
+            <li><a href="./pages/operador.html">Portal Operador MINAM (HU_27–33)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Área Pública</h3>
+          <ul>
+            <li><a href="#puntos-limpios">Mapa de Puntos Limpios</a></li>
+            <li><a href="#guia-raee">Guía Visual RAEE</a></li>
+            <li><a href="#postular-sede">Postular Sede Aliada</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 RecolectRAEE · Proyecto académico HCI (UPC).</span>
+        <span>Prototipo simulado sin envío real de datos.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/index.js"></script>
 </body>
 </html>

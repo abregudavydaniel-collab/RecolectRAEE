@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Gestor de Sede | RecolectRAEE</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Volver al inicio público">
+        <img src="../assets/images/logo.png" alt="Logotipo de RecolectRAEE">
+        <span>
+          RecolectRAEE
+          <small>Portal Gestor de Sede Aliada</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+        ☰ Menú
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Navegación del portal gestor">
+        <ul>
+          <li><a href="../index.html">← Inicio público</a></li>
+          <li><a href="ciudadano.html">Ciudadano</a></li>
+          <li><a href="gestor.html" class="active">Gestor de Sede</a></li>
+          <li><a href="operador.html">Operador MINAM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container portal-layout">
+    <aside class="portal-sidebar" aria-label="Módulos del gestor de sede">
+      <h2>Gestión de Sede</h2>
+      <ul class="sidebar-nav">
+        <li><a href="#monitoreo" class="active">Semáforo y Alertas (HU_17–18)</a></li>
+        <li><a href="#incidencias">Incidencias y Alta QR (HU_19–20)</a></li>
+        <li><a href="#almacen">Almacén y Retiro (HU_21–22)</a></li>
+        <li><a href="#seguimiento">Unidad y Actas (HU_23–25)</a></li>
+      </ul>
+    </aside>
+
+    <div class="portal-content">
+      <!-- Monitoreo de contenedores (HU_17, HU_18) -->
+      <section id="monitoreo" class="card">
+        <span class="badge badge-green">HU_17 y HU_18 · Monitoreo en tiempo real</span>
+        <h1 style="font-size: 1.45rem; margin: 10px 0 12px;">Estado de contenedores — UPC Campus San Miguel</h1>
+
+        <div class="grid-2" style="align-items: center;">
+          <div>
+            <div style="margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600;">
+                <span>Contenedor UPC1 (Pabellón A)</span>
+                <span id="textoContenedorA">42% · Operativo</span>
+              </div>
+              <div class="progress-track">
+                <div id="barraContenedorA" class="progress-fill fill-green" style="width: 42%;"></div>
+              </div>
+            </div>
+
+            <div style="margin-bottom: 16px;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600;">
+                <span>Contenedor UPC2 (Biblioteca)</span>
+                <span>74% · Próximo a alerta</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill fill-amber" style="width: 74%;"></div>
+              </div>
+            </div>
+
+            <button type="button" id="btnSimularLlenado" class="btn btn-outline btn-sm">
+              Simular alerta de llenado &gt; 80%
+            </button>
+            <div id="alertaLlenado" class="feedback-box" role="status" aria-live="polite"></div>
+          </div>
+
+          <figure>
+            <img src="../assets/images/punto-limpio-sede.jpg" alt="Contenedor de reciclaje instalado en sede aliada" style="width: 100%; height: 210px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <figcaption style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;">
+              Punto Limpio activo en sede aliada.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Incidencias (HU_19) y Alta de Punto Limpio (HU_20) -->
+      <section id="incidencias" class="grid-2">
+        <div class="card">
+          <span class="badge badge-amber">HU_19 · Soporte operativo</span>
+          <h2 style="font-size: 1.25rem; margin: 10px 0 12px;">Reportar incidencia en contenedor</h2>
+          <form id="formIncidencia" novalidate>
+            <div class="form-group">
+              <label for="incidenciaDesc">Descripción del problema *</label>
+              <textarea id="incidenciaDesc" required placeholder="Ej. Cerradura trabada o etiqueta QR dañada en UPC1..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 12px;">Registrar incidencia</button>
+            <div id="feedbackIncidencia" class="feedback-box" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-green">HU_20 · Expansión de red</span>
+          <h2 style="font-size: 1.25rem; margin: 10px 0 12px;">Dar de alta nuevo Punto Limpio</h2>
+          <form id="formNuevoPunto" novalidate>
+            <div class="form-group">
+              <label for="nuevoPuntoNombre">Ubicación del nuevo contenedor *</label>
+              <input type="text" id="nuevoPuntoNombre" required placeholder="Ej. Pabellón C - Piso 1">
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 12px;">Crear y generar código QR</button>
+            <div id="feedbackNuevoPunto" class="feedback-box" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Stock de almacén y Solicitud de retiro (HU_21, HU_22) -->
+      <section id="almacen" class="card">
+        <span class="badge badge-blue">HU_21 y HU_22 · Almacén temporal</span>
+        <h2 style="font-size: 1.3rem; margin: 10px 0 6px;">Consolidar carga y solicitar retiro al Operador MINAM</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+          Stock actual en almacén temporal: <strong>240 kg en 8 bultos</strong> (Informática y pequeños equipos).
+        </p>
+
+        <form id="formSolicitarRetiro" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="retiroPeso">Peso estimado a retirar (kg) *</label>
+              <input type="number" id="retiroPeso" min="10" value="240" required>
+            </div>
+            <div class="form-group">
+              <label for="retiroBultos">Número de bultos *</label>
+              <input type="number" id="retiroBultos" min="1" value="8" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top: 14px;">Enviar solicitud de recojo</button>
+          <div id="feedbackRetiro" class="feedback-box" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Seguimiento de unidad (HU_23) y Actas/Reportes (HU_24, HU_25) -->
+      <section id="seguimiento" class="grid-2">
+        <div class="card">
+          <span class="badge badge-green">HU_23 · Seguimiento logístico</span>
+          <h2 style="font-size: 1.25rem; margin: 10px 0 10px;">Unidad vehicular asignada</h2>
+          <ul class="detail-list">
+            <li><strong>Solicitud activa:</strong> RET-021 (Aprobada)</li>
+            <li><strong>Vehículo:</strong> Furgón EO-RS Placa ABC-482</li>
+            <li><strong>Conductor:</strong> Carlos Mendoza</li>
+            <li><strong>Llegada estimada:</strong> Hoy · 15:30 hrs</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue">HU_24 y HU_25 · Reportes y Actas</span>
+          <h2 style="font-size: 1.25rem; margin: 10px 0 10px;">Impacto de sede y certificados</h2>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+            Total acopiado en el trimestre: <strong>680 kg RAEE</strong> · 100% derivado a operador formal.
+          </p>
+          <button type="button" id="btnDescargarActa" class="btn btn-outline btn-sm">Descargar Acta de Disposición Final (PDF)</button>
+          <div id="feedbackActa" class="feedback-box" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span>© 2026 RecolectRAEE · Portal Gestor de Sede</span>
+      <a href="../index.html">Volver al Área Pública</a>
+    </div>
+  </footer>
+
+  <script src="../js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Operador MINAM | RecolectRAEE</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo.png">
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="Volver al inicio público">
+        <img src="../assets/images/logo.png" alt="Logotipo de RecolectRAEE">
+        <span>
+          RecolectRAEE
+          <small>Operador EO-RS · Logística y Pesaje</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+        ☰ Menú
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Navegación del portal operador">
+        <ul>
+          <li><a href="../index.html">← Inicio público</a></li>
+          <li><a href="ciudadano.html">Ciudadano</a></li>
+          <li><a href="gestor.html">Gestor de Sede</a></li>
+          <li><a href="operador.html" class="active">Operador MINAM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container portal-layout">
+    <aside class="portal-sidebar" aria-label="Módulos del operador MINAM">
+      <h2>Logística y Pesaje</h2>
+      <ul class="sidebar-nav">
+        <li><a href="#bandeja" class="active">9.1 Bandeja de Recojo (HU_27)</a></li>
+        <li><a href="#inspeccion">9.2 Inspección de Lotes (HU_28)</a></li>
+        <li><a href="#rutas">9.3 Rutas y Despacho (HU_29–30)</a></li>
+        <li><a href="#bascula">9.4 Báscula Industrial (HU_31)</a></li>
+        <li><a href="#manifiesto">9.5–9.7 Manifiesto y SIGERSOL (HU_32–33)</a></li>
+      </ul>
+    </aside>
+
+    <div class="portal-content">
+      <!-- 9.1 Bandeja de Solicitudes (HU_27) -->
+      <section id="bandeja" class="card">
+        <span class="badge badge-green">Módulo 9.1 · HU_27</span>
+        <h1 style="font-size: 1.45rem; margin: 10px 0 12px;">Bandeja de Solicitudes de Recojo</h1>
+
+        <div class="form-group" style="max-width: 260px; margin-bottom: 16px;">
+          <label for="filtroEstadoOp">Filtrar por estado</label>
+          <select id="filtroEstadoOp">
+            <option value="todos">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="aprobada">Aprobada</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table id="tablaSolicitudesOp">
+            <thead>
+              <tr>
+                <th>Solicitud</th>
+                <th>Sede</th>
+                <th>Fecha</th>
+                <th>Peso / Bultos</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-estado="pendiente">
+                <td><strong>RET-021</strong></td>
+                <td>UPC San Miguel</td>
+                <td>21 Nov 2026</td>
+                <td>240 kg / 8 bultos</td>
+                <td><span class="badge badge-amber">Pendiente</span></td>
+              </tr>
+              <tr data-estado="pendiente">
+                <td><strong>RET-020</strong></td>
+                <td>Av. Universitaria</td>
+                <td>20 Nov 2026</td>
+                <td>180 kg / 6 bultos</td>
+                <td><span class="badge badge-amber">Pendiente</span></td>
+              </tr>
+              <tr data-estado="aprobada">
+                <td><strong>RET-019</strong></td>
+                <td>Centro Pueblo Libre</td>
+                <td>19 Nov 2026</td>
+                <td>210 kg / 7 bultos</td>
+                <td><span class="badge badge-green">Aprobada</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 9.2 Inspección fotográfica (HU_28) -->
+      <section id="inspeccion" class="card">
+        <span class="badge badge-blue">Módulo 9.2 · HU_28</span>
+        <h2 style="font-size: 1.3rem; margin: 10px 0 12px;">Inspección fotográfica del lote RET-021</h2>
+
+        <div class="grid-2" style="align-items: center;">
+          <figure>
+            <img src="../assets/images/lote-evidencia.jpg" alt="Evidencia fotográfica de placas y componentes electrónicos del lote RET-021" style="width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+            <figcaption style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;">
+              Evidencia adjunta por Sede UPC San Miguel (LOT-026).
+            </figcaption>
+          </figure>
+
+          <div>
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px;">
+              Verifica que el lote cumpla con la segregación de componentes electrónicos sin baterías dañadas antes de autorizar el despacho.
+            </p>
+            <div class="btn-group">
+              <button type="button" id="btnAprobarLote" class="btn btn-primary btn-sm">✓ Aprobar lote</button>
+              <button type="button" id="btnRechazarLote" class="btn btn-danger btn-sm">✕ Observar / Rechazar</button>
+            </div>
+            <div id="feedbackInspeccion" class="feedback-box" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9.3 Rutas y despacho (HU_29, HU_30) -->
+      <section id="rutas" class="card">
+        <span class="badge badge-green">Módulo 9.3 · HU_29 y HU_30</span>
+        <h2 style="font-size: 1.3rem; margin: 10px 0 12px;">Asignación de vehículo y consolidación de ruta</h2>
+
+        <form id="formAsignarRuta" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="rutaUnidad">Unidad autorizada EO-RS</label>
+              <select id="rutaUnidad">
+                <option value="Furgón ABC-482 (1.5 ton)">Furgón ABC-482 (1.5 ton)</option>
+                <option value="Camión XYZ-910 (3.0 ton)">Camión XYZ-910 (3.0 ton)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rutaChofer">Conductor asignado *</label>
+              <input type="text" id="rutaChofer" required placeholder="Ej. Carlos Mendoza">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 14px;">Consolidar y despachar ruta</button>
+          <div id="feedbackRuta" class="feedback-box" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- 9.4 Báscula (HU_31) y 9.5-9.7 Manifiesto (HU_32, HU_33) -->
+      <section id="bascula" class="grid-2">
+        <div class="card">
+          <span class="badge badge-blue">Módulo 9.4 · HU_31</span>
+          <h2 style="font-size: 1.25rem; margin: 10px 0 12px;">Báscula industrial (Peso Neto)</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pesoBruto">Peso Bruto (kg)</label>
+              <input type="number" id="pesoBruto" value="265" min="0" step="0.5">
+            </div>
+            <div class="form-group">
+              <label for="pesoTara">Tara / Envases (kg)</label>
+              <input type="number" id="pesoTara" value="25" min="0" step="0.5">
+            </div>
+          </div>
+          <div class="kpi-card" style="margin-top: 14px; background: var(--primary-soft); border-color: var(--primary-border);">
+            <span>Peso Neto calculado</span>
+            <strong id="pesoNetoResultado">240.0 kg</strong>
+          </div>
+        </div>
+
+        <div id="manifiesto" class="card">
+          <span class="badge badge-green">Módulos 9.5–9.7 · HU_32 y HU_33</span>
+          <h2 style="font-size: 1.25rem; margin: 10px 0 12px;">Clasificación y Manifiesto SIGERSOL</h2>
+          <form id="formManifiesto" novalidate>
+            <div class="form-group">
+              <label for="pctValorizable">Porcentaje de material valorizable (%)</label>
+              <input type="number" id="pctValorizable" value="84" min="0" max="100">
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 14px;">Emitir Manifiesto y Exportar SIGERSOL</button>
+            <div id="feedbackManifiesto" class="feedback-box" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span>© 2026 RecolectRAEE · Portal Operador MINAM</span>
+      <a href="../index.html">Volver al Área Pública</a>
+    </div>
+  </footer>
+
+  <script src="../js/index.js"></script>
+</body>
+</html>
