@@ -104,10 +104,19 @@ function initPublicArea() {
   const filtroCat = document.getElementById("filtroCategoria");
   const filtroEst = document.getElementById("filtroEstado");
   const btnLimpiar = document.getElementById("btnLimpiarFiltros");
+  const fichaPunto = document.getElementById("fichaPunto");
+  const btnCerrarFicha = document.getElementById("btnCerrarFicha");
+
+const btnRegistrar = document
+    .getElementById("puntoNombre")
+    ?.closest("div, aside, article")
+    ?.querySelector("a.btn, button.btn");
 
   function renderFicha(key) {
     const p = puntos[key];
     if (!p) return;
+    if (fichaPunto) fichaPunto.style.display = "";
+
     const badge = document.getElementById("puntoEstadoBadge");
     if (badge) {
       badge.textContent = p.badgeText;
@@ -123,13 +132,47 @@ function initPublicArea() {
     setText("puntoHorario", p.horario);
     setText("puntoAcepta", p.acepta);
 
+    if (btnRegistrar) btnRegistrar.style.display = "";
+
     pins.forEach((pin) => {
       pin.classList.toggle("selected", pin.dataset.punto === key);
     });
   }
 
+function renderSinResultados() {
+    if (fichaPunto) fichaPunto.style.display = "";
+
+    const badge = document.getElementById("puntoEstadoBadge");
+    if (badge) {
+      badge.textContent = "Sin coincidencias";
+      badge.className = "badge badge-amber";
+    }
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    setText("puntoNombre", "No se encontraron Puntos Limpios");
+    setText(
+      "puntoDireccion",
+      "No hay puntos que coincidan con tu búsqueda. Prueba otro distrito o pulsa «Restablecer»."
+    );
+    setText("puntoCodigo", "—");
+    setText("puntoHorario", "—");
+    setText("puntoAcepta", "—");
+
+    if (btnRegistrar) btnRegistrar.style.display = "none";
+
+    pins.forEach((pin) => pin.classList.remove("selected"));
+  }
+
   pins.forEach((pin) => {
     pin.addEventListener("click", () => renderFicha(pin.dataset.punto));
+  });
+
+  // Cerrar ficha técnica con el botón "X" (HU_03 - Escenario 2)
+  btnCerrarFicha?.addEventListener("click", () => {
+    if (fichaPunto) fichaPunto.style.display = "none";
+    pins.forEach((pin) => pin.classList.remove("selected"));
   });
 
   function aplicarFiltrosMapa() {
@@ -154,7 +197,11 @@ function initPublicArea() {
       if (visible && !primerVisible) primerVisible = key;
     });
 
-    if (primerVisible) renderFicha(primerVisible);
+    if (primerVisible) {
+      renderFicha(primerVisible);
+    } else {
+      renderSinResultados();
+    }
   }
 
   buscarInput?.addEventListener("input", aplicarFiltrosMapa);
@@ -167,17 +214,54 @@ function initPublicArea() {
     aplicarFiltrosMapa();
   });
 
-  // Confirmar asistencia a Reciclatones (HU_41)
+// Filtro de Reciclatones por mes y recordatorio (HU_41)
+  const filtroMes = document.getElementById("filtroMesReciclaton");
+  const filasReciclaton = document.querySelectorAll("#tablaReciclatones tbody tr");
+  const sinReciclatones = document.getElementById("sinReciclatones");
+
+  filtroMes?.addEventListener("change", () => {
+    const mes = filtroMes.value;
+    let visibles = 0;
+    filasReciclaton.forEach((tr) => {
+      const match = mes === "todos" || tr.dataset.mes === mes;
+      tr.style.display = match ? "" : "none";
+      if (match) visibles++;
+    });
+    if (sinReciclatones) {
+      sinReciclatones.classList.toggle("show", visibles === 0);
+    }
+  });
+
   const feedbackEvento = document.getElementById("feedbackEvento");
   document.querySelectorAll(".btn-asistir").forEach((btn) => {
     btn.addEventListener("click", () => {
       const evento = btn.dataset.evento || "Reciclatón";
-      btn.textContent = "✓ Registrado";
+      btn.textContent = "✓ Recordatorio activo";
       btn.disabled = true;
       showFeedback(
         feedbackEvento,
-        `¡Cupo reservado para "${evento}"! Recibirás el recordatorio en tu correo (simulación).`
+        `Recordatorio agendado para "${evento}". Recibirás una alerta el día previo al evento.`
       );
+    });
+  });
+
+  // Filtro de Marcas Aliadas por categoría (HU_42 - CA03)
+  const filtrosMarca = document.querySelectorAll(".filtro-marca");
+  const tarjetasMarca = document.querySelectorAll("[data-marca-cat]");
+
+  filtrosMarca.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.cat;
+      filtrosMarca.forEach((b) => {
+        b.classList.remove("btn-primary");
+        b.classList.add("btn-outline");
+      });
+      btn.classList.remove("btn-outline");
+      btn.classList.add("btn-primary");
+
+      tarjetasMarca.forEach((card) => {
+        card.style.display = cat === "todos" || card.dataset.marcaCat === cat ? "" : "none";
+      });
     });
   });
 
@@ -245,6 +329,8 @@ function initCiudadanoPortal() {
 
   let saldo = 380;
   let totalKg = 2.4;
+  let rangoActual = "historico";
+  const factoresRango = { mes: 0.35, anio: 0.75, historico: 1 };
 
   const saldoEl = document.getElementById("saldoEcopuntos");
   const kgEl = document.getElementById("impactoKg");
@@ -256,6 +342,17 @@ function initCiudadanoPortal() {
     if (saldoEl) saldoEl.textContent = `${saldo} pts`;
     if (kgEl) kgEl.textContent = `${totalKg.toFixed(1)} kg`;
     if (co2El) co2El.textContent = `${(totalKg * 1.8).toFixed(1)} kg CO₂`;
+
+    // Actualiza las 3 métricas del panel Mi Impacto Verde (HU_12 - CA01 y CA03)
+    const f = factoresRango[rangoActual] || 1;
+    const kgMostrado = totalKg * f;
+    const panelRaee = document.getElementById("panelRaeeKg");
+    const panelCo2 = document.getElementById("panelCo2Kg");
+    const panelMetales = document.getElementById("panelMetalesGr");
+
+    if (panelRaee) panelRaee.textContent = `${kgMostrado.toFixed(1)} kg`;
+    if (panelCo2) panelCo2.textContent = `${(kgMostrado * 1.8).toFixed(1)} kg CO₂`;
+    if (panelMetales) panelMetales.textContent = `${Math.round(kgMostrado * 80)} g`;
   }
 
   function agregarHistorial(fecha, concepto, delta) {
@@ -343,6 +440,48 @@ function initCiudadanoPortal() {
       `Al reciclar ${cant} unidad(es) de ${tipo}, evitas aproximadamente ${total.toFixed(2)} kg de CO₂ y recuperas metales valiosos.`
     );
   });
+
+  // Alternar rango temporal de impacto (HU_12 - CA02)
+  const filtrosRango = document.querySelectorAll(".filtro-rango");
+  filtrosRango.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      rangoActual = btn.dataset.rango;
+      filtrosRango.forEach((b) => {
+        b.classList.remove("btn-primary");
+        b.classList.add("btn-outline");
+      });
+      btn.classList.remove("btn-outline");
+      btn.classList.add("btn-primary");
+      actualizarKPIs();
+    });
+  });
+
+  // Filtro por categoría de recompensas (HU_08 - CA03 y Escenario 2)
+  const filtrosPremio = document.querySelectorAll(".filtro-premio");
+  const tarjetasPremio = document.querySelectorAll("[data-categoria]");
+
+  filtrosPremio.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.cat;
+
+      filtrosPremio.forEach((b) => {
+        b.classList.remove("btn-primary");
+        b.classList.add("btn-outline");
+      });
+      btn.classList.remove("btn-outline");
+      btn.classList.add("btn-primary");
+
+      tarjetasPremio.forEach((card) => {
+        card.style.display = cat === "todos" || card.dataset.categoria === cat ? "" : "none";
+      });
+    });
+  });
+
+  // Aplicar filtro automático si viene desde Marcas Aliadas (HU_42 - Escenario 2)
+  const catParam = new URLSearchParams(window.location.search).get("cat");
+  if (catParam) {
+    document.querySelector(`.filtro-premio[data-cat="${catParam}"]`)?.click();
+  }
 }
 
 /* =========================================================
@@ -352,82 +491,219 @@ function initGestorPortal() {
   const btnSimular = document.getElementById("btnSimularLlenado");
   if (!btnSimular) return;
 
-  // Semáforo y alerta >= 80% (HU_17, HU_18)
+// Semáforo, filtro por estado (HU_17) y alerta >= 80% con vaciado (HU_18)
+  const barraA = document.getElementById("barraContenedorA");
+  const textoA = document.getElementById("textoContenedorA");
+  const alerta = document.getElementById("alertaLlenado");
+  const tacho1 = document.getElementById("tachoUPC1");
+  const btnRestablecer = document.getElementById("btnRestablecerVaciado");
+  const filtrosTacho = document.querySelectorAll(".filtro-tacho");
+  const tachos = document.querySelectorAll(".tacho-item");
+  const sinTachos = document.getElementById("sinTachosFiltro");
+
+  function aplicarFiltroTachos(estado) {
+    let visibles = 0;
+    tachos.forEach((item) => {
+      const match = estado === "todos" || item.dataset.estadoTacho === estado;
+      item.style.display = match ? "" : "none";
+      if (match) visibles++;
+    });
+    if (sinTachos) sinTachos.classList.toggle("show", visibles === 0);
+  }
+
+  filtrosTacho.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filtrosTacho.forEach((b) => {
+        b.classList.remove("btn-primary");
+        b.classList.add("btn-outline");
+      });
+      btn.classList.remove("btn-outline");
+      btn.classList.add("btn-primary");
+      aplicarFiltroTachos(btn.dataset.estado);
+    });
+  });
+
+  // Simular alerta > 80% con sede y hora (HU_18 - CA01, CA02)
   btnSimular.addEventListener("click", () => {
-    const barra = document.getElementById("barraContenedorA");
-    const texto = document.getElementById("textoContenedorA");
-    const alerta = document.getElementById("alertaLlenado");
-    if (barra) {
-      barra.style.width = "88%";
-      barra.className = "progress-fill fill-red";
+    const hora = new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" });
+    if (barraA) {
+      barraA.style.width = "88%";
+      barraA.className = "progress-fill fill-red";
     }
-    if (texto) texto.textContent = "88% · Alerta crítica (Solicitar retiro)";
+    if (textoA) textoA.textContent = "88% · Crítico (Solicitar retiro)";
+    if (tacho1) tacho1.dataset.estadoTacho = "critico";
+    if (btnRestablecer) btnRestablecer.style.display = "inline-flex";
+
     showFeedback(
       alerta,
-      "Alerta HU_18: El contenedor UPC1 superó el 80% de capacidad. Se recomienda consolidar y solicitar retiro.",
+      `Atención Requerida (${hora}): Contenedor UPC1 (UPC Campus San Miguel - Pabellón A) al 88%.`,
       true
     );
   });
 
-  // Reportar incidencia (HU_19)
+  // Registrar vaciado y restablecer a 0% (HU_18 - CA03 y Escenario 2)
+  btnRestablecer?.addEventListener("click", () => {
+    if (barraA) {
+      barraA.style.width = "0%";
+      barraA.className = "progress-fill fill-green";
+    }
+    if (textoA) textoA.textContent = "0% · Vacío (Operativo)";
+    if (tacho1) tacho1.dataset.estadoTacho = "normal";
+    if (alerta) alerta.classList.remove("show");
+    btnRestablecer.style.display = "none";
+  });
+
+ // Reportar incidencia (HU_19 - CA01, CA02, CA03 y Escenarios 1-2)
   const formInc = document.getElementById("formIncidencia");
   formInc?.addEventListener("submit", (e) => {
     e.preventDefault();
+    const tipo = document.getElementById("incidenciaTipo")?.value || "contaminacion";
     const desc = document.getElementById("incidenciaDesc").value.trim();
     const fb = document.getElementById("feedbackIncidencia");
     if (desc.length < 5) {
       showFeedback(fb, "Describe brevemente la incidencia antes de enviar.", true);
       return;
     }
-    showFeedback(fb, "Incidencia registrada con código #INC-204. El equipo técnico fue notificado.");
+    if (tipo === "averiado") {
+      showFeedback(
+        fb,
+        "Incidencia #INC-204 registrada. El contenedor pasó a estado «En Mantenimiento / Inactivo temporalmente» en el mapa público."
+      );
+    } else {
+      showFeedback(
+        fb,
+        "Incidencia #INC-204 registrada en la bitácora de la sede. Se emitió una orden de limpieza preventiva."
+      );
+    }
     formInc.reset();
   });
 
-  // Alta de nuevo Punto Limpio con QR (HU_20)
+  // Alta de nuevo Punto Limpio con QR y validación de duplicados (HU_20)
+  const codigosSede = ["UPC1", "UPC2"];
   const formNuevo = document.getElementById("formNuevoPunto");
   formNuevo?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const nombre = document.getElementById("nuevoPuntoNombre").value.trim();
+    const codigo = (document.getElementById("nuevoPuntoCodigo")?.value || "").trim().toUpperCase();
+    const ubicacion = document.getElementById("nuevoPuntoNombre").value.trim();
+    const cap = document.getElementById("nuevoPuntoCapacidad")?.value;
     const fb = document.getElementById("feedbackNuevoPunto");
-    if (!nombre) {
-      showFeedback(fb, "Ingresa el nombre o ubicación del nuevo contenedor.", true);
+
+    if (!codigo || !ubicacion || !cap || cap <= 0) {
+      showFeedback(fb, "Completa el código, ubicación interna y capacidad máxima en kg.", true);
       return;
     }
-    const qrId = `QR-${Math.floor(100 + Math.random() * 900)}`;
-    showFeedback(fb, `Punto Limpio "${nombre}" creado. Código QR asignado: ${qrId}.`);
+    if (codigosSede.includes(codigo)) {
+      showFeedback(fb, "El identificador ingresado ya se encuentra en uso en esta sede.", true);
+      return;
+    }
+
+    codigosSede.push(codigo);
+    showFeedback(
+      fb,
+      `Punto Limpio "${codigo}" (${ubicacion} · ${cap} kg) registrado en el inventario. Identificador QR listo para descarga en PDF (simulado).`
+    );
     formNuevo.reset();
   });
 
-  // Solicitar retiro al operador MINAM (HU_21, HU_22)
+// Solicitar retiro al Operador de RAEE con mínimo 200 kg (HU_21, HU_22)
   const formRetiro = document.getElementById("formSolicitarRetiro");
+  const inputPesoRetiro = document.getElementById("retiroPeso");
+  const btnRetiro = document.getElementById("btnSolicitarRetiro");
+  const avisoMinimo = document.getElementById("avisoPesoMinimo");
+
+  function validarUmbralRetiro() {
+    const peso = parseFloat(inputPesoRetiro?.value) || 0;
+    const insuficiente = peso < 200;
+    if (btnRetiro) btnRetiro.disabled = insuficiente;
+    if (avisoMinimo) avisoMinimo.classList.toggle("show", insuficiente);
+    return !insuficiente;
+  }
+
+  inputPesoRetiro?.addEventListener("input", validarUmbralRetiro);
+  validarUmbralRetiro();
+
   formRetiro?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const peso = document.getElementById("retiroPeso").value;
+    if (!validarUmbralRetiro()) return;
+
+    const peso = inputPesoRetiro.value;
     const bultos = document.getElementById("retiroBultos").value;
+    const fecha = document.getElementById("retiroFecha")?.value || "Próximo día hábil";
+    const horario = document.getElementById("retiroHorario")?.value || "08:00 – 12:00";
     const fb = document.getElementById("feedbackRetiro");
-    if (!peso || peso <= 0) {
-      showFeedback(fb, "Ingresa un peso estimado mayor a 0 kg.", true);
-      return;
-    }
+
     showFeedback(
       fb,
-      `Solicitud RET-022 enviada al Operador MINAM (${peso} kg · ${bultos} bultos). Estado: Pendiente de revisión.`
+      `Solicitud RET-022 enviada (${peso} kg · ${bultos} bultos · ${fecha}, ${horario}). Estado: Pendiente de Asignación. Red de operadores formales notificada.`
     );
-    formRetiro.reset();
   });
 
-  // Descargar reporte / acta (HU_24, HU_25)
-  const btnActa = document.getElementById("btnDescargarActa");
-  btnActa?.addEventListener("click", () => {
+// Reporte de impacto institucional (HU_24 - CA01, CA02, CA03 y Escenarios 1-2)
+  const filtroPeriodo = document.getElementById("filtroPeriodoReporte");
+  const avisoVacio = document.getElementById("avisoPeriodoVacio");
+  const fbReporte = document.getElementById("feedbackReporte");
+  const btnPdf = document.getElementById("btnExportarPdf");
+  const btnCsv = document.getElementById("btnExportarCsv");
+
+  const datosPeriodo = {
+    "2026": { kg: "680 kg", co2: "1,224 kg CO₂", part: "64% de la comunidad activa", vacio: false },
+    "2026-2": { kg: "320 kg", co2: "576 kg CO₂", part: "52% de la comunidad activa", vacio: false },
+    "vacio": { kg: "0 kg", co2: "0 kg CO₂", part: "0% sin actividad", vacio: true }
+  };
+
+  filtroPeriodo?.addEventListener("change", () => {
+    const d = datosPeriodo[filtroPeriodo.value] || datosPeriodo["2026"];
+    const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setT("repTotalKg", d.kg);
+    setT("repCo2", d.co2);
+    setT("repParticipacion", d.part);
+    if (avisoVacio) avisoVacio.classList.toggle("show", d.vacio);
+    if (btnPdf) btnPdf.disabled = d.vacio;
+    if (btnCsv) btnCsv.disabled = d.vacio;
+  });
+
+  btnPdf?.addEventListener("click", () => {
+    const periodoTxt = filtroPeriodo?.options[filtroPeriodo.selectedIndex]?.text || "Año 2026";
     showFeedback(
-      document.getElementById("feedbackActa"),
-      "Acta de Disposición Final #ACTA-2026-09 generada en formato PDF (descarga simulada)."
+      fbReporte,
+      `Informe Ejecutivo (${periodoTxt}) generado en PDF con gráficos de barras, totales y sellos institucionales (descarga simulada).`
     );
+  });
+
+  btnCsv?.addEventListener("click", () => {
+    const periodoTxt = filtroPeriodo?.options[filtroPeriodo.selectedIndex]?.text || "Año 2026";
+    showFeedback(
+      fbReporte,
+      `Hoja de cálculo Excel (CSV) del periodo ${periodoTxt} exportada correctamente (simulación).`
+    );
+  });
+
+  // Repositorio de Actas y Certificados (HU_25 - Escenarios 1-2)
+  const buscarCert = document.getElementById("buscarCertificado");
+  const filasCert = document.querySelectorAll("#tablaCertificados tbody tr");
+  const fbActa = document.getElementById("feedbackActa");
+
+  buscarCert?.addEventListener("input", () => {
+    const q = buscarCert.value.trim().toUpperCase();
+    filasCert.forEach((tr) => {
+      const cod = (tr.dataset.codigo || "").toUpperCase();
+      tr.style.display = !q || cod.includes(q) ? "" : "none";
+    });
+  });
+
+  document.querySelectorAll(".btn-descargar-cert").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const lote = btn.dataset.lote;
+      showFeedback(
+        fbActa,
+        `Certificado oficial del lote ${lote} descargado con firma digital y sello regulatorio del Operador de RAEE (PDF simulado).`
+      );
+    });
   });
 }
 
 /* =========================================================
-   5. Portal Operador MINAM (pages/operador.html: HU_27 - HU_33)
+   5. Portal Operador de RAEE (pages/operador.html: HU_27 - HU_33)
    ========================================================= */
 function initOperadorPortal() {
   const filtroOp = document.getElementById("filtroEstadoOp");
@@ -441,13 +717,36 @@ function initOperadorPortal() {
     });
   });
 
-  // Inspección fotográfica aprobar/rechazar (HU_28)
+  // Inspección fotográfica aprobar/rechazar con observación obligatoria (HU_28)
   const fbInsp = document.getElementById("feedbackInspeccion");
+  const inputMotivo = document.getElementById("motivoRechazoLote");
+
   document.getElementById("btnAprobarLote")?.addEventListener("click", () => {
-    showFeedback(fbInsp, "Lote RET-021 APROBADO tras inspección fotográfica. Listo para asignación de ruta.");
+    if (inputMotivo) inputMotivo.value = "";
+    showFeedback(
+      fbInsp,
+      "Lote RET-021 VALIDADO y APROBADO tras inspección fotográfica. Pasa a la cola de programación de vehículos de transporte."
+    );
   });
+
   document.getElementById("btnRechazarLote")?.addEventListener("click", () => {
-    showFeedback(fbInsp, "Lote RET-021 OBSERVADO. Se notificó a la sede para subsanar segregación.", true);
+    const motivo = (inputMotivo?.value || "").trim();
+    if (motivo.length < 5) {
+      showFeedback(
+        fbInsp,
+        "Debes ingresar un motivo de observación o rechazo (mínimo 5 caracteres) para notificar a la sede.",
+        true
+      );
+      inputMotivo?.focus();
+      return;
+    }
+
+    showFeedback(
+      fbInsp,
+      `Lote RET-021 marcado como "Observado" y devuelto al gestor de sede para depuración. Motivo notificado: "${motivo}".`,
+      true
+    );
+    inputMotivo.value = "";
   });
 
   // Asignación de vehículo y consolidación de ruta (HU_29, HU_30)
@@ -465,28 +764,105 @@ function initOperadorPortal() {
   });
 
   // Báscula industrial: Peso Neto = Bruto - Tara (HU_31)
+// Báscula industrial: Peso Neto = Bruto - Tara y alerta >15% (HU_31)
+  const ordenSelect = document.getElementById("ordenPesaje");
   const brutoInput = document.getElementById("pesoBruto");
   const taraInput = document.getElementById("pesoTara");
   const netoEl = document.getElementById("pesoNetoResultado");
+  const bloqueJust = document.getElementById("bloqueJustificacion");
+  const inputJust = document.getElementById("justificacionPesaje");
+  const btnPesaje = document.getElementById("btnRegistrarPesaje");
+  const fbPesaje = document.getElementById("feedbackPesaje");
 
   function calcularNeto() {
     const b = parseFloat(brutoInput?.value) || 0;
     const t = parseFloat(taraInput?.value) || 0;
     const neto = Math.max(0, b - t);
+    const estimado = parseFloat(ordenSelect?.value) || 240;
+    const desviacion = estimado > 0 ? (Math.abs(neto - estimado) / estimado) * 100 : 0;
+
     if (netoEl) netoEl.textContent = `${neto.toFixed(1)} kg`;
+
+    if (bloqueJust) {
+      bloqueJust.style.display = desviacion > 15 ? "block" : "none";
+    }
+    return { neto, estimado, desviacion };
   }
+
   brutoInput?.addEventListener("input", calcularNeto);
   taraInput?.addEventListener("input", calcularNeto);
+  ordenSelect?.addEventListener("change", calcularNeto);
 
-  // Emisión de Manifiesto RAEE / SIGERSOL (HU_32, HU_33)
+  btnPesaje?.addEventListener("click", () => {
+    const { neto, estimado, desviacion } = calcularNeto();
+    if (neto <= 0) {
+      showFeedback(fbPesaje, "El peso neto debe ser mayor a 0 kg.", true);
+      return;
+    }
+    if (desviacion > 15 && (inputJust?.value.trim().length || 0) < 5) {
+      showFeedback(
+        fbPesaje,
+        `Desviación de ${desviacion.toFixed(1)}% respecto al estimado (${estimado} kg). Ingresa una justificación obligatoria.`,
+        true
+      );
+      return;
+    }
+    showFeedback(
+      fbPesaje,
+      `Pesaje registrado: ${neto.toFixed(1)} kg neto (desviación ${desviacion.toFixed(1)}%). Lote actualizado a "Ingresado en Planta".`
+    );
+  });
+
+  // Clasificación por fracciones (HU_32) y Emisión de Manifiesto (HU_33)
   const formManif = document.getElementById("formManifiesto");
+  const fracInputs = document.querySelectorAll(".frac-input");
+  const estadoConcil = document.getElementById("estadoConciliacion");
+  const btnManif = document.getElementById("btnEmitirManifiesto");
+  const fbManif = document.getElementById("feedbackManifiesto");
+
+  function validarConciliacion() {
+    const b = parseFloat(brutoInput?.value) || 0;
+    const t = parseFloat(taraInput?.value) || 0;
+    const neto = Math.max(0, b - t);
+
+    let suma = 0;
+    fracInputs.forEach((inp) => {
+      suma += Math.max(0, parseFloat(inp.value) || 0);
+    });
+
+    const pct = neto > 0 ? (suma / neto) * 100 : 0;
+    const cuadra = neto > 0 && Math.abs(suma - neto) < 0.01;
+
+    if (cuadra) {
+      showFeedback(
+        estadoConcil,
+        `Conciliación: ${suma.toFixed(1)} / ${neto.toFixed(1)} kg (100%) · Balance exacto.`,
+        false
+      );
+      if (btnManif) btnManif.disabled = false;
+    } else {
+      showFeedback(
+        estadoConcil,
+        `Descuadre: ${suma.toFixed(1)} / ${neto.toFixed(1)} kg (${pct.toFixed(1)}%). La sumatoria de fracciones difiere del peso neto registrado en báscula.`,
+        true
+      );
+      if (btnManif) btnManif.disabled = true;
+    }
+    return { cuadra, neto };
+  }
+
+  fracInputs.forEach((inp) => inp.addEventListener("input", validarConciliacion));
+  brutoInput?.addEventListener("input", validarConciliacion);
+  taraInput?.addEventListener("input", validarConciliacion);
+  validarConciliacion();
+
   formManif?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const valorizable = document.getElementById("pctValorizable").value;
-    const fb = document.getElementById("feedbackManifiesto");
+    const { cuadra, neto } = validarConciliacion();
+    if (!cuadra) return;
     showFeedback(
-      fb,
-      `Manifiesto RAEE #MAN-2026-088 emitido (${valorizable}% material valorizable). Exportación lista para SIGERSOL.`
+      fbManif,
+      `Manifiesto RAEE #MAN-2026-088 emitido (${neto.toFixed(1)} kg clasificados al 100%). Exportación lista para SIGERSOL.`
     );
   });
 }
