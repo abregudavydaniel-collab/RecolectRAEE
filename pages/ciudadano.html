@@ -29,7 +29,7 @@
           <li><a href="../index.html">← Inicio público</a></li>
           <li><a href="ciudadano.html" class="active">Ciudadano</a></li>
           <li><a href="gestor.html">Gestor de Sede</a></li>
-          <li><a href="operador.html">Operador MINAM</a></li>
+          <li><a href="operador.html">Operador de RAEE</a></li>
         </ul>
       </nav>
     </div>
@@ -105,28 +105,37 @@
         </div>
       </section>
 
-      <!-- Catálogo y Canje de Recompensas (HU_08, HU_09) -->
+<!-- Catálogo y Canje de Recompensas (HU_08, HU_09) -->
       <section id="recompensas" class="card">
         <span class="badge badge-green">HU_08 y HU_09 · Beneficios</span>
-        <h2 style="font-size: 1.35rem; margin: 10px 0 14px;">Canjea tus Ecopuntos</h2>
+        <h2 style="font-size: 1.35rem; margin: 10px 0 10px;">Canjea tus Ecopuntos</h2>
+
+        <!-- Filtros por categoría (HU_08 - CA03 y Escenario 2) -->
+        <div class="btn-group" style="margin-bottom: 16px;" role="group" aria-label="Filtrar recompensas por categoría">
+          <button type="button" class="btn btn-primary btn-sm filtro-premio" data-cat="todos">Todas</button>
+          <button type="button" class="btn btn-outline btn-sm filtro-premio" data-cat="tecnologia">Tecnología</button>
+          <button type="button" class="btn btn-outline btn-sm filtro-premio" data-cat="ecologicos">Descuentos ecológicos</button>
+        </div>
 
         <div class="grid-2">
-          <article class="card media-card">
+          <article class="card media-card" data-categoria="tecnologia">
             <img src="../assets/images/cupon-1.jpg" alt="Audífonos y accesorios tecnológicos disponibles para canje">
             <div class="media-card-body">
-              <span class="badge badge-green">250 pts</span>
+              <span class="badge badge-green">250 pts · Tecnología</span>
               <h3>15% dcto. en accesorios tech</h3>
               <p style="color: var(--text-muted); font-size: 0.88rem;">Aplica en audífonos, teclados y periféricos en tiendas aliadas.</p>
+              <small style="color: var(--text-muted); display: block; margin-bottom: 8px;">Marca aliada: TechCircular · Vigencia: 31/12/2026</small>
               <button type="button" class="btn btn-primary btn-sm btn-canjear" data-costo="250" data-premio="15% dcto. accesorios tech">Canjear ahora</button>
             </div>
           </article>
 
-          <article class="card media-card">
+          <article class="card media-card" data-categoria="ecologicos">
             <img src="../assets/images/cupon-2.jpg" alt="Bolsa ecológica reutilizable disponible para canje">
             <div class="media-card-body">
-              <span class="badge badge-green">150 pts</span>
+              <span class="badge badge-green">150 pts · Eco-productos</span>
               <h3>Tote bag ecológica</h3>
               <p style="color: var(--text-muted); font-size: 0.88rem;">Recoge tu bolsa de tela reutilizable en cualquier sede aliada.</p>
+              <small style="color: var(--text-muted); display: block; margin-bottom: 8px;">Marca aliada: EcoTienda UPC · Vigencia: 31/12/2026</small>
               <button type="button" class="btn btn-primary btn-sm btn-canjear" data-costo="150" data-premio="Tote bag ecológica">Canjear ahora</button>
             </div>
           </article>
@@ -177,20 +186,45 @@
               <p style="font-size: 0.85rem; color: var(--text-muted);">19 Nov 2026 · 17:00 — Lote LOT-026 cerrado.</p>
             </li>
             <li>
-              <strong>3. En planta de Operador MINAM</strong>
+              <strong>3. En planta de Operador de RAEE</strong>
               <p style="font-size: 0.85rem; color: var(--text-muted);">20 Nov 2026 · 10:15 — Clasificación y valorización formal.</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <!-- Calculadora de Impacto (HU_12) -->
+<!-- Mi Impacto Verde y Calculadora (HU_12) -->
       <section id="calculadora" class="card">
-        <span class="badge badge-green">HU_12 · Impacto Ambiental</span>
-        <h2 style="font-size: 1.3rem; margin: 10px 0 12px;">Calculadora de impacto CO₂</h2>
+        <span class="badge badge-green">HU_12 · Mi Impacto Verde</span>
+        <h2 style="font-size: 1.3rem; margin: 10px 0 12px;">Panel y calculadora de impacto ecológico</h2>
+
+        <!-- Selector de rango temporal (HU_12 - CA02) -->
+        <div class="btn-group" style="margin-bottom: 16px;" role="group" aria-label="Rango temporal de impacto">
+          <button type="button" class="btn btn-outline btn-sm filtro-rango" data-rango="mes">Último mes</button>
+          <button type="button" class="btn btn-outline btn-sm filtro-rango" data-rango="anio">Último año</button>
+          <button type="button" class="btn btn-primary btn-sm filtro-rango" data-rango="historico">Histórico total</button>
+        </div>
+
+        <!-- 3 métricas clave (HU_12 - CA01) -->
+        <div class="grid-3" style="margin-bottom: 20px;">
+          <div class="kpi-card">
+            <span>RAEE desviados</span>
+            <strong id="panelRaeeKg">2.4 kg</strong>
+          </div>
+          <div class="kpi-card">
+            <span>CO₂ mitigado</span>
+            <strong id="panelCo2Kg">4.3 kg CO₂</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Metales recuperados (Cu/Au)</span>
+            <strong id="panelMetalesGr">192 g</strong>
+          </div>
+        </div>
+
+        <!-- Calculadora rápida -->
         <div class="form-grid" style="align-items: end;">
           <div class="form-group">
-            <label for="calcTipo">Tipo de dispositivo</label>
+            <label for="calcTipo">Simular dispositivo</label>
             <select id="calcTipo">
               <option value="celular">Celular / Smartphone</option>
               <option value="cable">Cables y cargadores</option>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Operador MINAM | RecolectRAEE</title>
+  <title>Portal Operador de RAEE | RecolectRAEE</title>
   <link rel="icon" type="image/png" href="../assets/images/logo.png">
   <link rel="stylesheet" href="../css/index.css">
 </head>
@@ -29,14 +29,14 @@
           <li><a href="../index.html">← Inicio público</a></li>
           <li><a href="ciudadano.html">Ciudadano</a></li>
           <li><a href="gestor.html">Gestor de Sede</a></li>
-          <li><a href="operador.html" class="active">Operador MINAM</a></li>
+          <li><a href="operador.html" class="active">Operador de RAEE</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="contenido-principal" class="container portal-layout">
-    <aside class="portal-sidebar" aria-label="Módulos del operador MINAM">
+    <aside class="portal-sidebar" aria-label="Módulos del Operador de RAEE">
       <h2>Logística y Pesaje</h2>
       <ul class="sidebar-nav">
         <li><a href="#bandeja" class="active">9.1 Bandeja de Recojo (HU_27)</a></li>
@@ -100,7 +100,7 @@
         </div>
       </section>
 
-      <!-- 9.2 Inspección fotográfica (HU_28) -->
+<!-- 9.2 Inspección fotográfica (HU_28) -->
       <section id="inspeccion" class="card">
         <span class="badge badge-blue">Módulo 9.2 · HU_28</span>
         <h2 style="font-size: 1.3rem; margin: 10px 0 12px;">Inspección fotográfica del lote RET-021</h2>
@@ -109,17 +109,23 @@
           <figure>
             <img src="../assets/images/lote-evidencia.jpg" alt="Evidencia fotográfica de placas y componentes electrónicos del lote RET-021" style="width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
             <figcaption style="font-size: 0.82rem; color: var(--text-muted); margin-top: 6px;">
-              Evidencia adjunta por Sede UPC San Miguel (LOT-026).
+              Evidencia adjunta por Sede UPC San Miguel (LOT-026) · 240 kg declarados: 140 kg placas/cómputo y 100 kg celulares/cables. Obs. sede: "Bultos embalados y rotulados".
             </figcaption>
           </figure>
 
           <div>
-            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 14px;">
-              Verifica que el lote cumpla con la segregación de componentes electrónicos sin baterías dañadas antes de autorizar el despacho.
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 12px;">
+              Verifica que el lote cumpla con la segregación de componentes electrónicos sin residuos peligrosos o basura común antes de autorizar el despacho.
             </p>
+
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="motivoRechazoLote">Motivo de observación / rechazo (obligatorio si rechazas)</label>
+              <textarea id="motivoRechazoLote" rows="2" placeholder="Ej. Se detectaron baterías sueltas o residuos no autorizados en la caja 3..."></textarea>
+            </div>
+
             <div class="btn-group">
-              <button type="button" id="btnAprobarLote" class="btn btn-primary btn-sm">✓ Aprobar lote</button>
-              <button type="button" id="btnRechazarLote" class="btn btn-danger btn-sm">✕ Observar / Rechazar</button>
+              <button type="button" id="btnAprobarLote" class="btn btn-primary btn-sm">✓ Aprobar Lote</button>
+              <button type="button" id="btnRechazarLote" class="btn btn-danger btn-sm">✕ Rechazar Lote</button>
             </div>
             <div id="feedbackInspeccion" class="feedback-box" role="status" aria-live="polite"></div>
           </div>
@@ -152,9 +158,19 @@
 
       <!-- 9.4 Báscula (HU_31) y 9.5-9.7 Manifiesto (HU_32, HU_33) -->
       <section id="bascula" class="grid-2">
-        <div class="card">
+<div class="card">
           <span class="badge badge-blue">Módulo 9.4 · HU_31</span>
           <h2 style="font-size: 1.25rem; margin: 10px 0 12px;">Báscula industrial (Peso Neto)</h2>
+
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="ordenPesaje">Orden de recojo (CA01)</label>
+            <select id="ordenPesaje">
+              <option value="240">RET-021 · UPC San Miguel (Estimado: 240 kg)</option>
+              <option value="180">RET-020 · Av. Universitaria (Estimado: 180 kg)</option>
+              <option value="210">RET-019 · Pueblo Libre (Estimado: 210 kg)</option>
+            </select>
+          </div>
+
           <div class="form-grid">
             <div class="form-group">
               <label for="pesoBruto">Peso Bruto (kg)</label>
@@ -165,21 +181,49 @@
               <input type="number" id="pesoTara" value="25" min="0" step="0.5">
             </div>
           </div>
+
           <div class="kpi-card" style="margin-top: 14px; background: var(--primary-soft); border-color: var(--primary-border);">
             <span>Peso Neto calculado</span>
             <strong id="pesoNetoResultado">240.0 kg</strong>
           </div>
+
+          <div id="bloqueJustificacion" class="form-group" style="display: none; margin-top: 12px;">
+            <label for="justificacionPesaje">Justificación obligatoria (desviación &gt; 15%)</label>
+            <textarea id="justificacionPesaje" rows="2" placeholder="Explica el motivo de la diferencia de peso..."></textarea>
+          </div>
+
+          <button type="button" id="btnRegistrarPesaje" class="btn btn-primary btn-sm" style="margin-top: 14px;">
+            Registrar Pesaje
+          </button>
+          <div id="feedbackPesaje" class="feedback-box" role="status" aria-live="polite"></div>
         </div>
 
         <div id="manifiesto" class="card">
           <span class="badge badge-green">Módulos 9.5–9.7 · HU_32 y HU_33</span>
           <h2 style="font-size: 1.25rem; margin: 10px 0 12px;">Clasificación y Manifiesto SIGERSOL</h2>
           <form id="formManifiesto" novalidate>
-            <div class="form-group">
-              <label for="pctValorizable">Porcentaje de material valorizable (%)</label>
-              <input type="number" id="pctValorizable" value="84" min="0" max="100">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fracPlasticos">Plásticos (kg)</label>
+                <input type="number" id="fracPlasticos" class="frac-input" value="80" min="0" step="0.5">
+              </div>
+              <div class="form-group">
+                <label for="fracMetales">Metales / Cables (kg)</label>
+                <input type="number" id="fracMetales" class="frac-input" value="100" min="0" step="0.5">
+              </div>
+              <div class="form-group">
+                <label for="fracPlacas">Placas / Otros (kg)</label>
+                <input type="number" id="fracPlacas" class="frac-input" value="60" min="0" step="0.5">
+              </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 14px;">Emitir Manifiesto y Exportar SIGERSOL</button>
+
+            <div id="estadoConciliacion" class="feedback-box show feedback-success" style="margin-top: 12px;">
+              Conciliación: 240.0 / 240.0 kg (100%) · Balance exacto.
+            </div>
+
+            <button type="submit" id="btnEmitirManifiesto" class="btn btn-primary btn-sm" style="margin-top: 14px;">
+              Emitir Manifiesto y Exportar SIGERSOL
+            </button>
             <div id="feedbackManifiesto" class="feedback-box" role="status" aria-live="polite"></div>
           </form>
         </div>
@@ -189,7 +233,7 @@
 
   <footer class="site-footer">
     <div class="container footer-bottom" style="padding-top: 0;">
-      <span>© 2026 RecolectRAEE · Portal Operador MINAM</span>
+      <span>© 2026 RecolectRAEE · Portal Operador de RAEE</span>
       <a href="../index.html">Volver al Área Pública</a>
     </div>
   </footer>

@@ -29,7 +29,7 @@
           <li><a href="../index.html">← Inicio público</a></li>
           <li><a href="ciudadano.html">Ciudadano</a></li>
           <li><a href="gestor.html" class="active">Gestor de Sede</a></li>
-          <li><a href="operador.html">Operador MINAM</a></li>
+          <li><a href="operador.html">Operador de RAEE</a></li>
         </ul>
       </nav>
     </div>
@@ -47,14 +47,23 @@
     </aside>
 
     <div class="portal-content">
-      <!-- Monitoreo de contenedores (HU_17, HU_18) -->
+<!-- Monitoreo de contenedores (HU_17, HU_18) -->
       <section id="monitoreo" class="card">
         <span class="badge badge-green">HU_17 y HU_18 · Monitoreo en tiempo real</span>
         <h1 style="font-size: 1.45rem; margin: 10px 0 12px;">Estado de contenedores — UPC Campus San Miguel</h1>
 
+        <!-- Filtro por estado de llenado (HU_17 - CA03 y Escenario 2) -->
+        <div class="btn-group" style="margin-bottom: 16px;" role="group" aria-label="Filtrar contenedores por estado">
+          <button type="button" class="btn btn-primary btn-sm filtro-tacho" data-estado="todos">Todos</button>
+          <button type="button" class="btn btn-outline btn-sm filtro-tacho" data-estado="normal">Normal (0–50%)</button>
+          <button type="button" class="btn btn-outline btn-sm filtro-tacho" data-estado="proximo">Próximo (51–79%)</button>
+          <button type="button" class="btn btn-outline btn-sm filtro-tacho" data-estado="critico">Crítico (&gt;80%)</button>
+        </div>
+
         <div class="grid-2" style="align-items: center;">
           <div>
-            <div style="margin-bottom: 16px;">
+            <!-- Contenedor 1 -->
+            <div class="tacho-item" id="tachoUPC1" data-estado-tacho="normal" style="margin-bottom: 16px;">
               <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600;">
                 <span>Contenedor UPC1 (Pabellón A)</span>
                 <span id="textoContenedorA">42% · Operativo</span>
@@ -64,7 +73,8 @@
               </div>
             </div>
 
-            <div style="margin-bottom: 16px;">
+            <!-- Contenedor 2 -->
+            <div class="tacho-item" id="tachoUPC2" data-estado-tacho="proximo" style="margin-bottom: 16px;">
               <div style="display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600;">
                 <span>Contenedor UPC2 (Biblioteca)</span>
                 <span>74% · Próximo a alerta</span>
@@ -74,9 +84,19 @@
               </div>
             </div>
 
-            <button type="button" id="btnSimularLlenado" class="btn btn-outline btn-sm">
-              Simular alerta de llenado &gt; 80%
-            </button>
+            <div id="sinTachosFiltro" class="feedback-box feedback-error" role="status" aria-live="polite" style="margin-bottom: 12px;">
+              No hay contenedores en este estado actualmente.
+            </div>
+
+            <!-- Acciones de simulación y vaciado (HU_18 - CA03 y Escenario 2) -->
+            <div class="btn-group">
+              <button type="button" id="btnSimularLlenado" class="btn btn-outline btn-sm">
+                Simular alerta de llenado &gt; 80%
+              </button>
+              <button type="button" id="btnRestablecerVaciado" class="btn btn-primary btn-sm" style="display: none;">
+                Registrar Vaciado / Restablecer
+              </button>
+            </div>
             <div id="alertaLlenado" class="feedback-box" role="status" aria-live="polite"></div>
           </div>
 
@@ -95,11 +115,26 @@
           <span class="badge badge-amber">HU_19 · Soporte operativo</span>
           <h2 style="font-size: 1.25rem; margin: 10px 0 12px;">Reportar incidencia en contenedor</h2>
           <form id="formIncidencia" novalidate>
-            <div class="form-group">
-              <label for="incidenciaDesc">Descripción del problema *</label>
-              <textarea id="incidenciaDesc" required placeholder="Ej. Cerradura trabada o etiqueta QR dañada en UPC1..."></textarea>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="incidenciaTipo">Tipo de incidencia *</label>
+                <select id="incidenciaTipo">
+                  <option value="contaminacion">Contaminación con basura común/plásticos</option>
+                  <option value="averiado">Tacho averiado/roto</option>
+                  <option value="qr">Código QR dañado</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="incidenciaDesc">Observaciones *</label>
+                <textarea id="incidenciaDesc" required placeholder="Ej. Residuos orgánicos dentro del tacho UPC1 o compuerta trabada..."></textarea>
+              </div>
+              <div class="form-group full">
+                <label for="incidenciaFoto">Adjuntar fotografía (opcional)</label>
+                <input type="file" id="incidenciaFoto" accept="image/*">
+              </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 12px;">Registrar incidencia</button>
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 12px;">Guardar Incidencia</button>
             <div id="feedbackIncidencia" class="feedback-box" role="status" aria-live="polite"></div>
           </form>
         </div>
@@ -108,41 +143,82 @@
           <span class="badge badge-green">HU_20 · Expansión de red</span>
           <h2 style="font-size: 1.25rem; margin: 10px 0 12px;">Dar de alta nuevo Punto Limpio</h2>
           <form id="formNuevoPunto" novalidate>
-            <div class="form-group">
-              <label for="nuevoPuntoNombre">Ubicación del nuevo contenedor *</label>
-              <input type="text" id="nuevoPuntoNombre" required placeholder="Ej. Pabellón C - Piso 1">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nuevoPuntoCodigo">Código del punto *</label>
+                <input type="text" id="nuevoPuntoCodigo" required placeholder="Ej. UPC3">
+              </div>
+              <div class="form-group">
+                <label for="nuevoPuntoCapacidad">Capacidad máx. (kg) *</label>
+                <input type="number" id="nuevoPuntoCapacidad" min="5" value="50" required>
+              </div>
+              <div class="form-group full">
+                <label for="nuevoPuntoNombre">Referencia de ubicación interna *</label>
+                <input type="text" id="nuevoPuntoNombre" required placeholder="Ej. Pabellón C - Piso 1">
+              </div>
+              <div class="form-group full">
+                <label for="nuevoPuntoTipo">Tipos de RAEE que recibirá *</label>
+                <select id="nuevoPuntoTipo">
+                  <option value="Celulares y cargadores">Celulares, cables y cargadores</option>
+                  <option value="Equipos de cómputo">Equipos de cómputo y periféricos</option>
+                  <option value="Pilas y baterías">Pilas y baterías pequeñas</option>
+                </select>
+              </div>
             </div>
-            <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 12px;">Crear y generar código QR</button>
+            <button type="submit" class="btn btn-primary btn-sm" style="margin-top: 12px;">Guardar y Generar QR</button>
             <div id="feedbackNuevoPunto" class="feedback-box" role="status" aria-live="polite"></div>
           </form>
         </div>
       </section>
 
       <!-- Stock de almacén y Solicitud de retiro (HU_21, HU_22) -->
+<!-- Stock de almacén y Solicitud de retiro (HU_21, HU_22) -->
       <section id="almacen" class="card">
         <span class="badge badge-blue">HU_21 y HU_22 · Almacén temporal</span>
-        <h2 style="font-size: 1.3rem; margin: 10px 0 6px;">Consolidar carga y solicitar retiro al Operador MINAM</h2>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
-          Stock actual en almacén temporal: <strong>240 kg en 8 bultos</strong> (Informática y pequeños equipos).
+        <h2 style="font-size: 1.3rem; margin: 10px 0 6px;">Consolidar carga y solicitar retiro al Operador de RAEE</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+          Stock actual en almacén temporal: <strong>240 kg en 8 bultos</strong> · Mínimo operativo: <strong>200 kg</strong>.
         </p>
+
+        <!-- Datos automáticos de la sede (HU_22 - CA02) -->
+        <div style="background: var(--bg-soft); padding: 12px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-color); font-size: 0.86rem; margin-bottom: 16px;">
+          <strong>Resumen automático de solicitud:</strong>
+          UPC Campus San Miguel (Av. La Marina 2810) · Contacto: Gestor Ambiental · Tipología: Informática y pequeños equipos · Evidencia fotográfica: <em>lote_upc_022.jpg</em>
+        </div>
 
         <form id="formSolicitarRetiro" novalidate>
           <div class="form-grid">
             <div class="form-group">
               <label for="retiroPeso">Peso estimado a retirar (kg) *</label>
-              <input type="number" id="retiroPeso" min="10" value="240" required>
+              <input type="number" id="retiroPeso" min="1" value="240" required>
             </div>
             <div class="form-group">
               <label for="retiroBultos">Número de bultos *</label>
               <input type="number" id="retiroBultos" min="1" value="8" required>
             </div>
+            <div class="form-group">
+              <label for="retiroFecha">Fecha preferente de recojo *</label>
+              <input type="date" id="retiroFecha" value="2026-12-03" required>
+            </div>
+            <div class="form-group">
+              <label for="retiroHorario">Ventana horaria de acceso *</label>
+              <select id="retiroHorario">
+                <option value="Mañana (08:00 – 12:00)">Mañana (08:00 – 12:00)</option>
+                <option value="Tarde (14:00 – 18:00)">Tarde (14:00 – 18:00)</option>
+              </select>
+            </div>
           </div>
-          <button type="submit" class="btn btn-primary" style="margin-top: 14px;">Enviar solicitud de recojo</button>
+
+          <div id="avisoPesoMinimo" class="feedback-box feedback-error" role="status" aria-live="polite" style="margin-top: 12px;">
+            Se requiere un mínimo de 200 kg acumulados para programar una unidad vehicular.
+          </div>
+
+          <button type="submit" id="btnSolicitarRetiro" class="btn btn-primary" style="margin-top: 14px;">Enviar Solicitud</button>
           <div id="feedbackRetiro" class="feedback-box" role="status" aria-live="polite"></div>
         </form>
       </section>
 
-      <!-- Seguimiento de unidad (HU_23) y Actas/Reportes (HU_24, HU_25) -->
+      <!-- Seguimiento de unidad (HU_23) y Métricas Institucionales (HU_24) -->
       <section id="seguimiento" class="grid-2">
         <div class="card">
           <span class="badge badge-green">HU_23 · Seguimiento logístico</span>
@@ -156,14 +232,91 @@
         </div>
 
         <div class="card">
-          <span class="badge badge-blue">HU_24 y HU_25 · Reportes y Actas</span>
-          <h2 style="font-size: 1.25rem; margin: 10px 0 10px;">Impacto de sede y certificados</h2>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
-            Total acopiado en el trimestre: <strong>680 kg RAEE</strong> · 100% derivado a operador formal.
-          </p>
-          <button type="button" id="btnDescargarActa" class="btn btn-outline btn-sm">Descargar Acta de Disposición Final (PDF)</button>
-          <div id="feedbackActa" class="feedback-box" role="status" aria-live="polite"></div>
+          <span class="badge badge-blue">HU_24 · Métricas Institucionales</span>
+          <h2 style="font-size: 1.25rem; margin: 10px 0 10px;">Reporte de impacto institucional</h2>
+
+          <!-- Filtro de periodo (HU_24 - CA02 y Escenario 2) -->
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="filtroPeriodoReporte">Periodo de análisis</label>
+            <select id="filtroPeriodoReporte">
+              <option value="2026">Año 2026</option>
+              <option value="2026-2">Ciclo 2026-2</option>
+              <option value="vacio">Enero 2027 (Sin actividad)</option>
+            </select>
+          </div>
+
+          <!-- Indicadores consolidados (HU_24 - CA01) -->
+          <ul class="detail-list" id="listaMetricasSede" style="margin-bottom: 12px;">
+            <li><strong>Total retirado:</strong> <span id="repTotalKg">680 kg</span> (420 kg Informática · 260 kg Pequeños equipos)</li>
+            <li><strong>CO₂ mitigado:</strong> <span id="repCo2">1,224 kg CO₂</span></li>
+            <li><strong>Participación comunitaria:</strong> <span id="repParticipacion">64% de la comunidad activa</span></li>
+          </ul>
+
+          <div id="avisoPeriodoVacio" class="feedback-box feedback-error" role="status" aria-live="polite" style="margin-bottom: 12px;">
+            No se registran movimientos de recojo en el periodo seleccionado.
+          </div>
+
+          <!-- Exportación PDF y CSV (HU_24 - CA03 y Escenario 1) -->
+          <div class="btn-group">
+            <button type="button" id="btnExportarPdf" class="btn btn-primary btn-sm">Descargar Informe Ejecutivo (PDF)</button>
+            <button type="button" id="btnExportarCsv" class="btn btn-outline btn-sm">Exportar Excel (CSV)</button>
+          </div>
+          <div id="feedbackReporte" class="feedback-box" role="status" aria-live="polite"></div>
         </div>
+      </section>
+
+      <!-- Repositorio digital de actas y certificados (HU_25) -->
+      <section id="actas" class="card">
+        <span class="badge badge-green">HU_25 · Repositorio Digital</span>
+        <h2 style="font-size: 1.3rem; margin: 10px 0 12px;">Actas y Certificados de Disposición Final</h2>
+
+        <!-- Buscador por código de lote (HU_25 - Escenario 1) -->
+        <div class="form-group" style="max-width: 340px; margin-bottom: 14px;">
+          <label for="buscarCertificado">Buscar por código de retiro / lote</label>
+          <input type="text" id="buscarCertificado" placeholder="Ej. RET-020, RET-021...">
+        </div>
+
+        <div class="table-wrap">
+          <table id="tablaCertificados">
+            <thead>
+              <tr>
+                <th>Código retiro</th>
+                <th>Recepción en planta</th>
+                <th>Operador de RAEE</th>
+                <th>Peso neto</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-codigo="RET-021">
+                <td><strong>RET-021</strong></td>
+                <td>01 Dic 2026</td>
+                <td>EcoTech Reciclaje S.A.C.</td>
+                <td>240 kg (est.)</td>
+                <td><span class="badge badge-amber">En proceso de pesaje y firma</span></td>
+                <td><button type="button" class="btn btn-outline btn-sm" disabled>Descargar Certificado</button></td>
+              </tr>
+              <tr data-codigo="RET-020">
+                <td><strong>RET-020</strong></td>
+                <td>14 Nov 2026</td>
+                <td>EcoTech Reciclaje S.A.C.</td>
+                <td>235.5 kg</td>
+                <td><span class="badge badge-green">Firmado digitalmente</span></td>
+                <td><button type="button" class="btn btn-primary btn-sm btn-descargar-cert" data-lote="RET-020">Descargar Certificado</button></td>
+              </tr>
+              <tr data-codigo="RET-018">
+                <td><strong>RET-018</strong></td>
+                <td>02 Oct 2026</td>
+                <td>Valoriza Perú EO-RS</td>
+                <td>204.5 kg</td>
+                <td><span class="badge badge-green">Firmado digitalmente</span></td>
+                <td><button type="button" class="btn btn-primary btn-sm btn-descargar-cert" data-lote="RET-018">Descargar Certificado</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="feedbackActa" class="feedback-box" role="status" aria-live="polite"></div>
       </section>
     </div>
   </main>
