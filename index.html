@@ -39,7 +39,7 @@
               <ul>
                 <li><a href="./pages/ciudadano.html">👤 Portal Ciudadano</a></li>
                 <li><a href="./pages/gestor.html">🏢 Portal Gestor de Sede</a></li>
-                <li><a href="./pages/operador.html">🚛 Portal Operador MINAM</a></li>
+                <li><a href="./pages/operador.html">🚛 Portal Operador de RAEE</a></li>
               </ul>
             </details>
           </li>
@@ -100,7 +100,7 @@
             <p>Monitorea el llenado de contenedores, gestiona almacenes temporales, consolida rutas y emite manifiestos RAEE formales.</p>
             <div class="btn-group">
               <a href="./pages/gestor.html" class="btn btn-primary">Portal Gestor de Sede →</a>
-              <a href="./pages/operador.html" class="btn btn-secondary">Portal Operador MINAM →</a>
+              <a href="./pages/operador.html" class="btn btn-secondary">Portal Operador de RAEE →</a>
               <a href="#postular-sede" class="btn btn-outline">Postular sede</a>
             </div>
           </article>
@@ -158,8 +158,16 @@
               </button>
             </div>
 
-            <!-- Ficha de detalle del punto (HU_03) -->
-            <aside class="card point-detail" id="fichaPunto" aria-live="polite">
+<!-- Ficha de detalle del punto (HU_03) -->
+            <aside class="card point-detail" id="fichaPunto" aria-live="polite" style="position: relative;">
+              <button
+                type="button"
+                id="btnCerrarFicha"
+                aria-label="Cerrar ficha técnica del punto limpio"
+                style="position: absolute; top: 12px; right: 12px; background: transparent; border: none; font-size: 1.15rem; cursor: pointer; color: var(--text-muted); padding: 4px 8px; border-radius: 6px;"
+              >
+                ✕
+              </button>
               <span class="badge badge-green" id="puntoEstadoBadge">Disponible · 42% lleno</span>
               <h3 id="puntoNombre">UPC Campus San Miguel</h3>
               <p id="puntoDireccion" style="color: var(--text-muted); font-size: 0.9rem;">
@@ -256,78 +264,113 @@
     </section>
 
     <!-- Reciclatones (HU_41) y Marcas/Beneficios (HU_42) -->
+<!-- Reciclatones (HU_41) y Marcas/Beneficios (HU_42) -->
     <section id="reciclatones" class="section" aria-labelledby="titulo-reciclatones">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Eventos y beneficios · HU_41 y HU_42</span>
           <h2 id="titulo-reciclatones">Próximos Reciclatones y Marcas Aliadas</h2>
-          <p>Participa en campañas presenciales de acopio masivo y conoce los beneficios disponibles por tus Ecopuntos.</p>
+          <p>Participa en campañas presenciales de acopio masivo y conoce las marcas sostenibles aliadas al programa.</p>
+        </div>
+
+        <!-- Filtro por mes (HU_41 - Escenario 2) -->
+        <div class="filter-bar" style="margin-bottom: 16px;">
+          <div class="form-group">
+            <label for="filtroMesReciclaton">Filtrar campañas por mes (HU_41)</label>
+            <select id="filtroMesReciclaton">
+              <option value="todos">Todos los meses</option>
+              <option value="2026-11">Noviembre 2026</option>
+              <option value="2026-12">Diciembre 2026</option>
+              <option value="2027-01">Enero 2027 (Sin campañas)</option>
+            </select>
+          </div>
         </div>
 
         <!-- Tabla HU_41 -->
-        <div class="table-wrap" style="margin-bottom: 32px;">
-          <table>
+        <div class="table-wrap" style="margin-bottom: 16px;">
+          <table id="tablaReciclatones">
             <thead>
               <tr>
                 <th>Evento / Campaña</th>
                 <th>Sede</th>
-                <th>Fecha</th>
-                <th>Bono</th>
+                <th>Fecha y horario</th>
+                <th>Aparatos aceptados</th>
                 <th>Acción</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td><strong>Reciclatón Universitario RAEE</strong></td>
+              <tr data-mes="2026-11">
+                <td><strong>Reciclatón UPC Campus San Miguel</strong></td>
                 <td>UPC Campus San Miguel</td>
-                <td>28 Nov 2026 · 10:00</td>
-                <td><span class="badge badge-green">2x Ecopuntos</span></td>
-                <td><button type="button" class="btn btn-outline btn-sm btn-asistir" data-evento="Reciclatón Universitario">Confirmar asistencia</button></td>
+                <td>28 Nov 2026 · 10:00 – 16:00</td>
+                <td>Celulares, cables, cargadores y laptops</td>
+                <td><button type="button" class="btn btn-outline btn-sm btn-asistir" data-evento="Reciclatón UPC Campus San Miguel">Recordarme</button></td>
               </tr>
-              <tr>
+              <tr data-mes="2026-12">
                 <td><strong>Jornada Vecinal Pueblo Libre</strong></td>
                 <td>Parque Bolívar</td>
-                <td>05 Dic 2026 · 09:00</td>
-                <td><span class="badge badge-green">+100 pts extra</span></td>
-                <td><button type="button" class="btn btn-outline btn-sm btn-asistir" data-evento="Jornada Pueblo Libre">Confirmar asistencia</button></td>
+                <td>05 Dic 2026 · 09:00 – 14:00</td>
+                <td>Pequeños electrodomésticos y cables</td>
+                <td><button type="button" class="btn btn-outline btn-sm btn-asistir" data-evento="Jornada Vecinal Pueblo Libre">Recordarme</button></td>
               </tr>
-              <tr>
+              <tr data-mes="2026-12">
                 <td><strong>Cierre Anual Acopio Tech</strong></td>
-                <td>Centro Comercial Plaza San Miguel</td>
-                <td>12 Dic 2026 · 11:00</td>
-                <td><span class="badge badge-blue">Diagnóstico gratis</span></td>
-                <td><button type="button" class="btn btn-outline btn-sm btn-asistir" data-evento="Cierre Anual Tech">Confirmar asistencia</button></td>
+                <td>C.C. Plaza San Miguel</td>
+                <td>12 Dic 2026 · 11:00 – 18:00</td>
+                <td>Celulares, tablets, mouses y baterías</td>
+                <td><button type="button" class="btn btn-outline btn-sm btn-asistir" data-evento="Cierre Anual Acopio Tech">Recordarme</button></td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <!-- Mensaje estado vacío (HU_41 - Escenario 2) -->
+        <div id="sinReciclatones" class="feedback-box feedback-error" role="status" aria-live="polite" style="margin-bottom: 16px;">
+          No hay campañas extraordinarias este mes. Puedes acudir a los puntos limpios permanentes en el mapa.
+        </div>
         <div id="feedbackEvento" class="feedback-box feedback-success" role="status" aria-live="polite" style="margin-bottom: 32px;"></div>
 
-        <!-- Beneficios HU_42 -->
-        <div id="beneficios" class="grid-2">
-          <article class="card media-card">
-            <img src="./assets/images/cupon-1.jpg" alt="Audífonos y accesorios tecnológicos en promoción para usuarios de RecolectRAEE">
-            <div class="media-card-body">
-              <span class="badge badge-green">250 Ecopuntos · Tecnología</span>
-              <h3>15% de descuento en accesorios tech</h3>
-              <p style="color: var(--text-muted); font-size: 0.9rem;">Válido en tiendas aliadas de periféricos y accesorios reacondicionados.</p>
-              <a href="./pages/ciudadano.html#recompensas" class="btn btn-outline btn-sm" style="align-self: flex-start; margin-top: 6px;">Canjear en Portal Ciudadano →</a>
-            </div>
-          </article>
+        <!-- Filtro de Marcas Aliadas (HU_42 - CA03) -->
+        <div id="beneficios" style="margin-top: 24px;">
+          <div class="btn-group" style="margin-bottom: 16px;" role="group" aria-label="Filtrar marcas aliadas por categoría">
+            <button type="button" class="btn btn-primary btn-sm filtro-marca" data-cat="todos">Todas las marcas</button>
+            <button type="button" class="btn btn-outline btn-sm filtro-marca" data-cat="tecnologia">Tecnología</button>
+            <button type="button" class="btn btn-outline btn-sm filtro-marca" data-cat="ecologicos">Moda circular / Eco</button>
+          </div>
 
-          <article class="card media-card">
-            <img src="./assets/images/cupon-2.jpg" alt="Bolsa ecológica reutilizable de tela disponible como recompensa">
-            <div class="media-card-body">
-              <span class="badge badge-green">150 Ecopuntos · Eco-productos</span>
-              <h3>Tote bag ecológica o 2x1 en cafetería</h3>
-              <p style="color: var(--text-muted); font-size: 0.9rem;">Canjeable en puntos aliados del campus y comercios sostenibles.</p>
-              <a href="./pages/ciudadano.html#recompensas" class="btn btn-outline btn-sm" style="align-self: flex-start; margin-top: 6px;">Canjear en Portal Ciudadano →</a>
-            </div>
-          </article>
+          <!-- Cuadrícula HU_42 -->
+          <div class="grid-2">
+            <article class="card media-card" data-marca-cat="tecnologia">
+              <img src="./assets/images/cupon-1.jpg" alt="TechCircular, marca aliada de tecnología sostenible">
+              <div class="media-card-body">
+                <span class="badge badge-green">TechCircular · Tecnología</span>
+                <h3>15% de descuento en accesorios tech</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                  Compromiso ambiental: reacondicionamiento y acopio formal de periféricos (250 Ecopuntos).
+                </p>
+                <a href="./pages/ciudadano.html?cat=tecnologia#recompensas" class="btn btn-outline btn-sm" style="align-self: flex-start; margin-top: 6px;">
+                  Ver cupón en catálogo →
+                </a>
+              </div>
+            </article>
+
+            <article class="card media-card" data-marca-cat="ecologicos">
+              <img src="./assets/images/cupon-2.jpg" alt="EcoTienda UPC, marca aliada de productos sostenibles">
+              <div class="media-card-body">
+                <span class="badge badge-green">EcoTienda UPC · Moda circular</span>
+                <h3>Tote bag ecológica o 2x1 en cafetería</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                  Compromiso ambiental: bolsas reutilizables libres de plástico y empaques compostables (150 Ecopuntos).
+                </p>
+                <a href="./pages/ciudadano.html?cat=ecologicos#recompensas" class="btn btn-outline btn-sm" style="align-self: flex-start; margin-top: 6px;">
+                  Ver cupón en catálogo →
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
-
     <!-- Postulación Sede Aliada (HU_45) y Contacto (HU_43) -->
     <section id="postular-sede" class="section section-alt" aria-labelledby="titulo-postular">
       <div class="container grid-2">
@@ -422,7 +465,7 @@
           <ul>
             <li><a href="./pages/ciudadano.html">Portal Ciudadano (HU_06–12)</a></li>
             <li><a href="./pages/gestor.html">Portal Gestor de Sede (HU_17–25)</a></li>
-            <li><a href="./pages/operador.html">Portal Operador MINAM (HU_27–33)</a></li>
+            <li><a href="./pages/operador.html">Portal Operador de RAEE (HU_27–33)</a></li>
           </ul>
         </div>
         <div>
